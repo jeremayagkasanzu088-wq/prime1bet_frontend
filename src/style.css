@@ -181,9 +181,13 @@ html[data-theme="dark"] {
 }
 
 .prime-sport-detail,
-.prime-bets-page,
-.prime-bet-detail {
+.prime-bets-page {
   background-color: var(--prime-canvas) !important;
+  color: var(--prime-ink);
+}
+
+.prime-bet-detail {
+  background-color: #ffffff !important;
   color: var(--prime-ink);
 }
 
@@ -205,14 +209,6 @@ html[data-theme="dark"] {
 .prime-bet-card:hover {
   border-color: #9bd6eb !important;
   background-color: #f7fcfe !important;
-}
-
-.prime-bet-status {
-  border-color: var(--prime-line) !important;
-}
-
-.prime-bet-status [class*="text-white"] {
-  color: #fff !important;
 }
 
 .prime-auth-layout {

@@ -1,20 +1,21 @@
 <template>
-  <div class="prime-bet-detail p-0 bg-gray-100">
-    <div class="max-w-2xl mx-auto px-1 py-3">
+  <div class="prime-bet-detail p-0 bg-white">
+    <div class="max-w-2xl mx-auto px-2 py-3">
       
       <!-- Bet ID Header -->
-      <div class="px-0 py-1 bg-white flex items-center justify-between">
-        <div class="flex items-center gap-3 mb-6">
+      <div class="px-1 py-2 bg-white flex items-center justify-between border-b border-gray-200 mb-3">
+        <div class="flex items-center gap-3">
           <button 
-            class="flex items-center gap-2 text-gray-500 hover:text-white transition-colors mb-0 group"
+            class="flex items-center gap-2 text-[#173247] hover:text-[#168FC4] transition-colors group"
             @click="goBack"
+            aria-label="Go back to bets"
           >
             <svg class="w-6 h-6 group-hover:-translate-x-0.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <polyline points="15 18 9 12 15 6"/>
             </svg>
           </button>
           
-          <span class="text-gray-950 font-mono font-bold text-sm tracking-wider">
+          <span class="text-[#173247] font-mono font-bold text-sm tracking-wider">
             Bet ID:#{{ bet?.ticket_code || route.params.ticket_code }}
           </span>
         </div>
@@ -23,8 +24,8 @@
       <!-- Loading -->
       <div v-if="isLoading" class="bg-white border border-gray-200 rounded-xl p-8">
         <div class="flex items-center justify-center gap-3">
-          <div class="w-5 h-5 border-2 border-amber-500 border-t-transparent rounded-full animate-spin"></div>
-          <span class="text-gray-500">Loading bet details...</span>
+          <div class="w-5 h-5 border-2 border-[#168FC4] border-t-transparent rounded-full animate-spin"></div>
+          <span class="text-gray-600">Loading bet details...</span>
         </div>
       </div>
 
@@ -33,73 +34,67 @@
         
         <!-- Status Banner -->
         <div 
-          class="prime-bet-status p-3 rounded-t-xl flex items-center justify-between"
-          :class="isWon ? 'bg-gradient-to-r from-amber-900/80 to-amber-950/40 border-t border-amber-700/30' : 
-                   isLost ? 'bg-gradient-to-r from-red-900/90 to-red-950/80 border border-red-700/30' : 
-                   isCashedOut ? 'bg-gradient-to-r from-amber-900/80 to-amber-950/40 border-t border-amber-700/30' :
-                   'bg-gradient-to-r from-amber-900/80 to-amber-950/40 border-t border-amber-700/30'"
+          class="prime-bet-status p-4 rounded-t-xl flex items-center justify-between gap-3"
+          :class="bannerTheme.panel"
         >
           <div class="flex items-center gap-3">
             <span class="text-4xl">{{ isWon ? '🏆' : isLost ? '😔' : isCashedOut ? '💰' : '⏳' }}</span>
             <div>
-              <p class="text-white font-semibold text-sm my-5">
+              <p class="font-bold text-base" :class="bannerTheme.title">
                 {{ isWon ? 'Bet Won!' : isLost ? 'Bet Lost' : isCashedOut ? 'Bet Cashed Out!' : 'Bet in Progress' }}
               </p>
-              <p class="text-['20px'] font-bold italic text-gray-100">
+              <p class="text-sm font-semibold mt-1" :class="bannerTheme.sub">
                 {{ isWon ? 'Congratulations on your win!' : isLost ? '💪 Better luck next time!' : isCashedOut ? '🎯 You locked in your payout early' : '⏳ Waiting for results...' }}
               </p>
             </div>
           </div>
           <span 
-            class="px-4 py-3 text-xs font-bold rounded-full"
-            :class="isWon ? 'bg-amber-500/20 text-amber-400 border border-amber-500/30' : 
-                     isLost ? 'bg-red-500/20 text-red-400 border border-red-500/30' : 
-                     isCashedOut ? 'bg-amber-500/20 text-amber-400 border border-amber-500/30' :
-                     'bg-amber-500/20 text-amber-400 border border-amber-500/30'"
+            class="px-4 py-2 text-xs font-bold rounded-full shrink-0"
+            :class="bannerTheme.badge"
           >
             {{ isWon ? 'WON' : isLost ? 'LOST' : isCashedOut ? 'CASHED OUT' : 'OPEN' }}
           </span>
         </div>
 
         <!-- Main Card -->
-        <div class="bg-white border-b border-gray-200 rounded-b-xl overflow-hidden">
+        <div class="bg-white border border-t-0 border-gray-200 rounded-b-xl overflow-hidden shadow-sm">
           
           <!-- Stats -->
-          <div class="">
+          <div class="px-4 py-3 space-y-2.5">
             <!-- Total Odds -->
-            <div class="flex items-center justify-between px-2 pt-2">
-              <p class="text-[10px] uppercase tracking-wider text-gray-950 font-medium">Total Odds</p>
-              <p class="text-gray-600 font-bold text-xs">{{ totalOdds.toFixed(2) }}</p>
+            <div class="flex items-center justify-between">
+              <p class="text-xs uppercase tracking-wider text-[#4B5563] font-semibold">Total Odds</p>
+              <p class="text-[#173247] font-bold text-sm tabular-nums">{{ totalOdds.toFixed(2) }}</p>
             </div>
             
             <!-- Stake -->
-            <div class="flex items-center justify-between px-2 py-1.5">
-              <p class="text-[10px] uppercase tracking-wider text-gray-950 font-medium">Stake</p>
-              <p class="text-gray-600 font-bold text-xs">TZS {{ formatNumber(stakeAmount) }}</p>
+            <div class="flex items-center justify-between">
+              <p class="text-xs uppercase tracking-wider text-[#4B5563] font-semibold">Stake</p>
+              <p class="text-[#173247] font-bold text-sm tabular-nums">TZS {{ formatNumber(stakeAmount) }}</p>
             </div>
             
             <!-- Potential Win -->
-            <div class="flex items-center justify-between px-2 py-1.5">
-              <p class="text-[10px] uppercase tracking-wider text-gray-950 font-medium">Potential Win</p>
-              <p class="text-gray-600 font-bold text-xs">TZS {{ formatNumber(potentialWin) }}</p>
+            <div class="flex items-center justify-between">
+              <p class="text-xs uppercase tracking-wider text-[#4B5563] font-semibold">Potential Win</p>
+              <p class="text-[#173247] font-bold text-sm tabular-nums">TZS {{ formatNumber(potentialWin) }}</p>
             </div>
             
             <!-- Tax -->
-            <div class="flex items-center justify-between px-2 pb-2">
-              <p class="text-[10px] uppercase tracking-wider text-gray-950 font-medium">Tax (12%)</p>
-              <p class="text-gray-600 font-semibold text-xs">- TZS {{ formatNumber(tax) }}</p>
+            <div class="flex items-center justify-between">
+              <p class="text-xs uppercase tracking-wider text-[#4B5563] font-semibold">Tax (12%)</p>
+              <p class="text-[#4B5563] font-semibold text-sm tabular-nums">- TZS {{ formatNumber(tax) }}</p>
             </div>
           </div>
 
           <!-- Net Payout -->
-          <div class="px-4 py-4 bg-white border-t border-gray-200">
+          <div class="px-4 py-3.5 bg-[#F7FBFD] border-t border-gray-200">
             <div class="flex items-center justify-between">
-              <p class="text-sm text-gray-900 font-bold">Payout</p>
+              <p class="text-sm text-[#173247] font-bold">Payout</p>
               <div class="text-right">
-                <p class="text-amber-900 font-bold text-sm">
+                <p class="text-[#0878B5] font-bold text-base tabular-nums">
                   TZS {{ formatNumber(payout) }}
                 </p>
-                <span v-if="resultLabel" class="text-xs font-semibold" :class="isWon ? 'text-amber-400' : isLost ? 'text-red-400' : 'text-amber-400'">
+                <span v-if="resultLabel" class="text-xs font-bold" :class="resultTextClass">
                   {{ resultLabel }}
                 </span>
               </div>
@@ -111,10 +106,10 @@
         <div v-if="cashoutValue > 0" class="mt-3">
         
             <button
-              class="w-full py-3 cursor-pointer rounded-xl bg-transparent text-amber-400 font-bold text-sm hover:opacity-90 transition-opacity"
+              class="w-full py-3 cursor-pointer rounded-xl bg-[#168FC4] text-white font-bold text-sm hover:bg-[#0878B5] transition-colors shadow-sm"
               @click="showCashOutModal = true"
             >
-             <span class="text-amber-600"> Request Cash Out</span>
+              Request Cash Out
             </button>
           <!-- </div> -->
         </div>
@@ -125,7 +120,7 @@
 
             <!-- Share Result (opens WhatsApp) -->
             <button
-              class="w-11/12 mx-auto py-3 rounded-xl bg-gradient-to-r from-amber-600 to-amber-800 text-white font-bold text-sm flex items-center justify-center gap-2 hover:opacity-90 transition-opacity"
+              class="w-full py-3 rounded-xl bg-[#168FC4] text-white font-bold text-sm flex items-center justify-center gap-2 hover:bg-[#0878B5] transition-colors shadow-sm"
               title="Share this result via WhatsApp"
               @click="shareWin('whatsapp')"
             >
@@ -143,23 +138,28 @@
 
         <!-- Selections - Using bookingCode selections -->
         <div v-if="selections.length > 0" class="mt-2">
-          <div class="bg-white rounded-lg border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-16px_rgba(15,23,42,0.25)] overflow-hidden">
+          <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
 
             <!-- Header -->
-            <div class="flex items-center justify-between px-4 py-3 bg-gradient-to-r from-amber-50/80 via-white to-white border-b border-slate-100">
+            <div class="flex items-center justify-between px-4 py-3 bg-[#F7FBFD] border-b border-gray-200">
               <div class="flex items-center gap-2.5">
-                <span class="w-7 h-7 rounded-lg bg-amber-100 ring-1 ring-amber-200/70 flex items-center justify-center shrink-0">
-                  <svg class="w-4 h-4 text-amber-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <span class="w-7 h-7 rounded-lg bg-[#EAF6FB] ring-1 ring-[#B9E0F2] flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4 text-[#0878B5]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/>
                     <rect x="9" y="3" width="6" height="4" rx="2"/>
                   </svg>
                 </span>
                 <div class="leading-tight">
-                  <h3 class="text-[13px] font-bold text-slate-800 tracking-tight">Selections</h3>
-                  <p class="text-xs font-medium text-amber-400">{{ selections.length }} {{ selections.length === 1 ? 'pick' : 'picks' }}</p>
+                  <h3 class="text-sm font-bold text-[#173247] tracking-tight">Selections</h3>
+                  <p class="text-xs font-semibold text-[#0878B5]">{{ selections.length }} {{ selections.length === 1 ? 'pick' : 'picks' }}</p>
                 </div>
               </div>
-              <span class="text-xs font-bold uppercase tracking-wide text-amber-400 bg-slate-100 border border-slate-200 rounded-full px-2.5 py-1">
+              <span
+                class="text-xs font-bold uppercase tracking-wide rounded-full px-2.5 py-1 border"
+                :class="selectionsSummary === 'Open'
+                  ? 'text-[#0878B5] bg-[#EAF6FB] border-[#B9E0F2]'
+                  : 'text-white bg-[#168FC4] border-[#168FC4]'"
+              >
                 {{ selectionsSummary }}
               </span>
             </div>
@@ -179,37 +179,37 @@
 
                 <!-- Time / Live + Odds -->
                 <div class="flex items-center justify-between gap-3">
-                  <div class="flex items-center gap-1.5 min-w-0 text-[10px] font-medium text-slate-400">
-                    <svg class="w-3 h-3 font-bold text-slate-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <div class="flex items-center gap-1.5 min-w-0 text-[11px] font-medium text-[#4B5563]">
+                    <svg class="w-3 h-3 font-bold text-[#4B5563] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                       <circle cx="12" cy="12" r="9"/>
                       <polyline points="12 7 12 12 15 14"/>
                     </svg>
-                    <span v-if="isMatchHalfTime(selection)" class="inline-flex items-center gap-1.5 text-amber-600 font-bold uppercase tracking-wide">
+                    <span v-if="isMatchHalfTime(selection)" class="inline-flex items-center gap-1.5 text-[#0878B5] font-bold uppercase tracking-wide">
                       HT
                     </span>
-                    <span v-else-if="isMatchPlaying(selection)" class="inline-flex items-center gap-1.5 text-amber-600 font-bold uppercase tracking-wide">
-                      <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
+                    <span v-else-if="isMatchPlaying(selection)" class="inline-flex items-center gap-1.5 text-[#DC2626] font-bold uppercase tracking-wide">
+                      <span class="w-1.5 h-1.5 rounded-full bg-[#DC2626] animate-pulse"></span>
                       Live {{ getLiveMinute(selection) }}
                     </span>
-                    <span v-else-if="selection.time || selection.date" class="font-bold text-slate-600 truncate">{{ formatUpcomingTime(selection.date, selection.time) }}</span>
+                    <span v-else-if="selection.time || selection.date" class="font-semibold text-[#4B5563] truncate">{{ formatUpcomingTime(selection.date, selection.time) }}</span>
                   </div>
 
-                  <span class="shrink-0 text-[13px] font-bold text-slate-900 tabular-nums">
+                  <span class="shrink-0 text-sm font-bold text-[#173247] tabular-nums">
                     {{ parseFloat(selection.odds).toFixed(2) }}
                   </span>
                 </div>
 
                 <!-- Match name -->
-                <p class="mt-1.5 text-[13px] font-semibold text-slate-800 leading-snug truncate">
+                <p class="mt-1.5 text-sm font-bold text-[#173247] leading-snug truncate">
                   {{ selection.matchName || 'Match' }}
                 </p>
 
                 <!-- League + Score -->
                 <div class="mt-1 flex items-center justify-between gap-2">
-                  <span class="text-[11px] font-medium text-slate-500 truncate">{{ selection.league || '' }}</span>
+                  <span class="text-xs font-medium text-[#4B5563] truncate">{{ selection.league || '' }}</span>
                   <span
                     v-if="isMatchStarted(selection)"
-                    class="shrink-0 text-[11px] font-bold text-slate-700 tabular-nums"
+                    class="shrink-0 text-xs font-bold text-[#173247] tabular-nums"
                   >
                     {{ selection.score ? `${selection.score.home} - ${selection.score.away}` : '0 - 0' }}
                   </span>
@@ -218,31 +218,31 @@
                 <!-- Market / Pick + Result -->
                 <div class="mt-2 flex items-end justify-between gap-2">
                   <div class="min-w-0 flex gap-3 items-center justify-center">
-                    <p class="text-[10px] font-bold text-slate-600 truncate">{{ getMarketDisplay(selection.marketType) }}</p>
-                    <p class="text-xs font-semibold text-slate-700 truncate ">{{ getSelectionDisplay(selection) }}</p>
+                    <p class="text-[11px] font-bold text-[#4B5563] truncate">{{ getMarketDisplay(selection.marketType) }}</p>
+                    <p class="text-xs font-bold text-[#173247] truncate">{{ getSelectionDisplay(selection) }}</p>
                   </div>
                   <span
                     v-if="isMatchFinished(selection)"
-                    class="shrink-0 text-xs text-amber-400 font-bold uppercase tracking-wide"
+                    class="shrink-0 text-xs font-bold uppercase tracking-wide"
                     :class="getResultClass(selection.result)"
                   >
                     {{ selection.result || 'PENDING' }}
                   </span>
                   <span
                     v-else-if="isMatchHalfTime(selection)"
-                    class="shrink-0 text-[10px] font-bold uppercase tracking-wide text-amber-600"
+                    class="shrink-0 text-[11px] font-bold uppercase tracking-wide text-[#0878B5]"
                   >
                     HT
                   </span>
                   <span
                     v-else-if="isMatchPlaying(selection)"
-                    class="shrink-0 text-[10px] font-bold uppercase tracking-wide text-amber-600"
+                    class="shrink-0 text-[11px] font-bold uppercase tracking-wide text-[#DC2626]"
                   >
                     Live
                   </span>
                   <span
                     v-else
-                    class="shrink-0 text-[10px] font-bold uppercase tracking-wide text-amber-600"
+                    class="shrink-0 text-[11px] font-bold uppercase tracking-wide text-[#0878B5]"
                   >
                     Open
                   </span>
@@ -258,35 +258,39 @@
         </div>
 
         <!-- Timestamps & Actions -->
-        <div class="mt-5 bg-white border border-gray-200 p-2">
+        <div class="mt-4 bg-white border border-gray-200 rounded-xl p-4">
           <div class="flex flex-col items-center justify-center gap-3">
-            <div class="flex flex-wrap items-center gap-3 justify-center">
-              <p class="text-[10px] tracking-wider text-[#8C8C8C] font-medium">Bet Placed on</p>
-              <p class="text-gray-400 text-xs">{{ formatDate(bet.created_at) }}</p>
+            <div class="flex flex-wrap items-center gap-2 justify-center">
+              <p class="text-xs tracking-wider text-[#4B5563] font-semibold uppercase">Bet Placed on</p>
+              <p class="text-[#173247] text-xs font-medium">{{ formatDate(bet.created_at) }}</p>
             </div>
-            <div class="flex flex-row items-center gap-3 justify-center">
+            <div class="flex flex-row items-center gap-4 justify-center flex-wrap">
               <div class="flex flex-row gap-1.5 items-center justify-center">
-                <div class="w-0 h-0 border-l-[7px] border-r-[7px] border-b-[8px] border-l-transparent border-r-transparent border-b-gray-400"></div>
-                <span class="text-gray-600 text-xs font-medium">Pending</span>
+                <div class="w-0 h-0 border-l-[7px] border-r-[7px] border-b-[8px] border-l-transparent border-r-transparent border-b-slate-400"></div>
+                <span class="text-[#4B5563] text-xs font-semibold">Pending</span>
               </div>
               <div class="flex flex-row gap-1.5 items-center justify-center">
-                <div class="w-0 h-0 border-l-[7px] border-r-[7px] border-b-[8px] border-l-transparent border-r-transparent border-b-amber-500"></div>
-                <span class="text-gray-600 text-xs font-medium">Won</span>
+                <div class="w-0 h-0 border-l-[7px] border-r-[7px] border-b-[8px] border-l-transparent border-r-transparent border-b-[#16A34A]"></div>
+                <span class="text-[#4B5563] text-xs font-semibold">Won</span>
               </div>
               <div class="flex flex-row gap-1.5 items-center justify-center">
-                <div class="w-0 h-0 border-l-[7px] border-r-[7px] border-b-[8px] border-l-transparent border-r-transparent border-b-amber-500"></div>
-                <span class="text-gray-600 text-xs font-medium">Lost</span>
+                <div class="w-0 h-0 border-l-[7px] border-r-[7px] border-b-[8px] border-l-transparent border-r-transparent border-b-[#DC2626]"></div>
+                <span class="text-[#4B5563] text-xs font-semibold">Lost</span>
               </div>
               <div class="flex flex-row gap-1.5 items-center justify-center">
-                <div class="w-0 h-0 border-l-[7px] border-r-[7px] border-b-[8px] border-l-transparent border-r-transparent border-b-gray-500"></div>
-                <span class="text-gray-600 text-xs font-medium">Void</span>
+                <div class="w-0 h-0 border-l-[7px] border-r-[7px] border-b-[8px] border-l-transparent border-r-transparent border-b-slate-500"></div>
+                <span class="text-[#4B5563] text-xs font-semibold">Void</span>
               </div>
             </div>
           </div>
         </div>
         
-        <div class="flex flex-col items-center justify-center text-center py-2">
-          <span class="text-gray-400 text-[13px] font-bold">All Bets are accepted and settled in accordance with <span class="text-gray-400 text-xs">our <span class="underline">Terms and Conditions</span> and <span class="underline">Rules</span> </span></span>
+        <div class="flex flex-col items-center justify-center text-center py-3 px-2">
+          <p class="text-[#4B5563] text-xs font-medium leading-relaxed">
+            All Bets are accepted and settled in accordance with our
+            <span class="underline font-semibold">Terms and Conditions</span> and
+            <span class="underline font-semibold">Rules</span>
+          </p>
         </div>
 
         <!-- Cashout Modal -->
@@ -307,9 +311,9 @@
             <rect x="9" y="3" width="6" height="4" rx="2"/>
           </svg>
         </div>
-        <p class="text-gray-500 font-medium">Bet not found</p>
+        <p class="text-gray-600 font-medium">Bet not found</p>
         <button 
-          class="mt-4 text-amber-400 hover:text-amber-700 transition-colors"
+          class="mt-4 text-[#0878B5] hover:text-[#168FC4] font-semibold transition-colors"
           @click="goBack"
         >
           Go back to bets
@@ -393,18 +397,18 @@ const formatOutcomeLabel = (outcomeKey) => {
 // ---- Result Class ----
 const getResultClass = (result) => {
   const r = String(result || '').toUpperCase()
-  if (r === 'WON') return 'text-amber-600'
-  if (r === 'LOST') return 'text-amber-600'
+  if (r === 'WON') return 'text-[#16A34A]'
+  if (r === 'LOST') return 'text-[#DC2626]'
   if (r === 'VOID' || r === 'CANCELLED' || r === 'REFUNDED') return 'text-slate-500'
-  return 'text-amber-600'
+  return 'text-[#0878B5]'
 }
 
 const getAccentClass = (result) => {
   const r = String(result || '').toUpperCase()
-  if (r === 'WON') return 'bg-amber-500'
-  if (r === 'LOST') return 'bg-amber-500'
+  if (r === 'WON') return 'bg-[#16A34A]'
+  if (r === 'LOST') return 'bg-[#DC2626]'
   if (r === 'VOID' || r === 'CANCELLED' || r === 'REFUNDED') return 'bg-slate-300'
-  return 'bg-amber-400'
+  return 'bg-[#168FC4]'
 }
 
 const isMatchStarted = (selection) => {
@@ -528,6 +532,46 @@ const resultLabel = computed(() => {
   if (isLost.value) return 'LOST'
   if (isCashedOut.value) return 'CASHED OUT'
   return ''
+})
+
+const resultTextClass = computed(() => {
+  if (isWon.value) return 'text-[#16A34A]'
+  if (isLost.value) return 'text-[#DC2626]'
+  if (isCashedOut.value) return 'text-[#0878B5]'
+  return 'text-[#0878B5]'
+})
+
+const bannerTheme = computed(() => {
+  if (isLost.value) {
+    return {
+      panel: 'bg-[#FEF2F2] border border-[#FECACA]',
+      title: 'text-[#991B1B]',
+      sub: 'text-[#B91C1C]',
+      badge: 'bg-[#DC2626] text-white'
+    }
+  }
+  if (isWon.value) {
+    return {
+      panel: 'bg-[#ECFDF5] border border-[#A7F3D0]',
+      title: 'text-[#065F46]',
+      sub: 'text-[#047857]',
+      badge: 'bg-[#16A34A] text-white'
+    }
+  }
+  if (isCashedOut.value) {
+    return {
+      panel: 'bg-[#EAF6FB] border border-[#B9E0F2]',
+      title: 'text-[#173247]',
+      sub: 'text-[#4B5563]',
+      badge: 'bg-[#0878B5] text-white'
+    }
+  }
+  return {
+    panel: 'bg-[#EAF6FB] border border-[#B9E0F2]',
+    title: 'text-[#173247]',
+    sub: 'text-[#4B5563]',
+    badge: 'bg-[#168FC4] text-white'
+  }
 })
 
 // ---- Cashout ----
