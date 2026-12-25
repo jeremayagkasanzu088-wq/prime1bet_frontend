@@ -12,7 +12,7 @@
       <div class="text-cyan-500 text-[10px]">{{ fixture.time }}</div>
     </td>
     <td class="px-4 py-3">
-      <span class="px-2 py-1 rounded-full text-[10px] font-medium" :class="statusClass">
+      <span class="text-[10px] font-medium" :class="statusClass">
         {{ getStatusIcon(fixture.status) }} {{ fixture.status || 'UNKNOWN' }}
       </span>
     </td>
@@ -76,12 +76,12 @@ defineEmits(['view', 'edit', 'odds', 'status', 'delete'])
 
 const statusClass = computed(() => {
   const map = {
-    UPCOMING: 'bg-amber-500/20 text-amber-400',
-    LIVE: 'bg-red-500/20 text-red-400',
-    FINISHED: 'bg-slate-500/20 text-slate-400',
-    CANCELLED: 'bg-red-500/20 text-red-400'
+    UPCOMING: 'text-[#35B8EA]',
+    LIVE: 'px-2 py-1 rounded-full bg-red-500/20 text-red-400',
+    FINISHED: 'px-2 py-1 rounded-full bg-slate-500/20 text-slate-400',
+    CANCELLED: 'px-2 py-1 rounded-full bg-red-500/20 text-red-400'
   }
-  return map[props.fixture.status] || 'bg-slate-500/20 text-slate-400'
+  return map[props.fixture.status] || 'text-slate-400'
 })
 
 function formatDate(d) {

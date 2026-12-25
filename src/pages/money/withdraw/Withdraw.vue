@@ -83,8 +83,11 @@
             <!-- Withdraw Button -->
             <button
               type="submit"
-              class="w-full py-3 bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-white font-semibold rounded-xl transition-all duration-200 shadow-lg shadow-amber-500/20 hover:shadow-amber-500/40 disabled:opacity-50 disabled:cursor-not-allowed"
-              :disabled="isProcessing || !withdrawAmount || withdrawAmount < MINIMUM_WITHDRAW || withdrawAmount > balance || withdrawAmount > MAXIMUM_WITHDRAW"
+              class="w-full py-3 rounded-xl font-bold text-sm transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-70"
+              :class="isWithdrawValid
+                ? 'bg-[#168FC4] text-white hover:bg-[#0878B5] shadow-lg shadow-[#168FC4]/25 cursor-pointer'
+                : 'bg-[#173247] text-[#8FA3B3] border border-[#284A60] cursor-not-allowed'"
+              :disabled="isProcessing || !isWithdrawValid"
             >
               <template v-if="!isProcessing">
                 Withdraw TSh {{ withdrawAmount.toLocaleString() || '0' }}
@@ -293,6 +296,12 @@ const quickWithdrawAmounts = [
 const balance = computed(() => authStore.userBalance)
 const formattedBalance = computed(() => authStore.formattedBalance)
 const isAdmin = computed(() => authStore.isAdmin)
+
+const isWithdrawValid = computed(() => {
+  const amount = Number(withdrawAmount.value) || 0
+  const available = Number(balance.value) || 0
+  return amount >= MINIMUM_WITHDRAW && amount <= MAXIMUM_WITHDRAW && amount <= available
+})
 
 // Methods
 const setMaxAmount = () => {
