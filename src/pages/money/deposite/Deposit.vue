@@ -64,74 +64,18 @@
           </div>
 
           <div class="mb-5">
-            <p class="mb-2.5 text-sm font-medium text-gray-300">Select payment method</p>
-            <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-3" role="radiogroup" aria-label="Payment method">
-              <label class="relative cursor-pointer">
-                <input class="peer sr-only" type="radio" name="deposit-payment-method-ui" value="voda">
-                <span class="flex min-h-14 items-center gap-2.5 rounded-xl border border-gray-700 bg-gray-950/70 px-3 py-2 pr-8 transition-all peer-checked:border-amber-400/70 peer-checked:bg-amber-400/10 peer-checked:ring-1 peer-checked:ring-amber-400/30 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-amber-400">
-                  <span class="flex h-9 w-14 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white p-1" aria-hidden="true">
-                    <img :src="vodacomLogo" alt="" class="max-h-full max-w-full object-contain">
-                  </span>
-                  <span class="min-w-0 flex-1 truncate text-sm font-semibold text-gray-200">Voda</span>
-                </span>
-                <svg class="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-amber-300 opacity-0 transition-opacity peer-checked:opacity-100" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                  <path fill-rule="evenodd" d="M16.7 5.3a1 1 0 0 1 0 1.4l-7 7a1 1 0 0 1-1.4 0l-3-3a1 1 0 1 1 1.4-1.4L9 11.6l6.3-6.3a1 1 0 0 1 1.4 0Z" clip-rule="evenodd"/>
+            <p class="mb-2.5 text-sm font-medium text-gray-300">Phone Number</p>
+            <div class="flex items-center gap-3 rounded-xl border border-gray-700 bg-gray-950/70 px-4 py-3.5">
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-400/10 text-amber-300" aria-hidden="true">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
                 </svg>
-              </label>
-
-              <label class="relative cursor-pointer">
-                <input class="peer sr-only" type="radio" name="deposit-payment-method-ui" value="airtel">
-                <span class="flex min-h-14 items-center gap-2.5 rounded-xl border border-gray-700 bg-gray-950/70 px-3 py-2 pr-8 transition-all peer-checked:border-amber-400/70 peer-checked:bg-amber-400/10 peer-checked:ring-1 peer-checked:ring-amber-400/30 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-amber-400">
-                  <span class="flex h-9 w-14 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white p-1" aria-hidden="true">
-                    <img :src="airtelLogo" alt="" class="max-h-full max-w-full object-contain">
-                  </span>
-                  <span class="min-w-0 flex-1 truncate text-sm font-semibold text-gray-200">Airtel</span>
-                </span>
-                <svg class="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-amber-300 opacity-0 transition-opacity peer-checked:opacity-100" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                  <path fill-rule="evenodd" d="M16.7 5.3a1 1 0 0 1 0 1.4l-7 7a1 1 0 0 1-1.4 0l-3-3a1 1 0 1 1 1.4-1.4L9 11.6l6.3-6.3a1 1 0 0 1 1.4 0Z" clip-rule="evenodd"/>
-                </svg>
-              </label>
-
-              <label class="relative cursor-pointer">
-                <input class="peer sr-only" type="radio" name="deposit-payment-method-ui" value="mix-by-yas">
-                <span class="flex min-h-14 items-center gap-2.5 rounded-xl border border-gray-700 bg-gray-950/70 px-3 py-2 pr-8 transition-all peer-checked:border-amber-400/70 peer-checked:bg-amber-400/10 peer-checked:ring-1 peer-checked:ring-amber-400/30 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-amber-400">
-                  <span class="flex h-9 w-14 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white p-1" aria-hidden="true">
-                    <img :src="mixxLogo" alt="" class="max-h-full max-w-full object-contain">
-                  </span>
-                  <span class="min-w-0 flex-1 truncate text-xs font-semibold text-gray-200">Mix by Yas</span>
-                </span>
-                <svg class="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-amber-300 opacity-0 transition-opacity peer-checked:opacity-100" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                  <path fill-rule="evenodd" d="M16.7 5.3a1 1 0 0 1 0 1.4l-7 7a1 1 0 0 1-1.4 0l-3-3a1 1 0 1 1 1.4-1.4L9 11.6l6.3-6.3a1 1 0 0 1 1.4 0Z" clip-rule="evenodd"/>
-                </svg>
-              </label>
-
-              <label class="relative cursor-pointer">
-                <input class="peer sr-only" type="radio" name="deposit-payment-method-ui" value="halotel">
-                <span class="flex min-h-14 items-center gap-2.5 rounded-xl border border-gray-700 bg-gray-950/70 px-3 py-2 pr-8 transition-all peer-checked:border-amber-400/70 peer-checked:bg-amber-400/10 peer-checked:ring-1 peer-checked:ring-amber-400/30 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-amber-400">
-                  <span class="flex h-9 w-14 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white p-1" aria-hidden="true">
-                    <img :src="halotelLogo" alt="" class="max-h-full max-w-full object-contain">
-                  </span>
-                  <span class="min-w-0 flex-1 truncate text-sm font-semibold text-gray-200">Halotel</span>
-                </span>
-                <svg class="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-amber-300 opacity-0 transition-opacity peer-checked:opacity-100" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                  <path fill-rule="evenodd" d="M16.7 5.3a1 1 0 0 1 0 1.4l-7 7a1 1 0 0 1-1.4 0l-3-3a1 1 0 1 1 1.4-1.4L9 11.6l6.3-6.3a1 1 0 0 1 1.4 0Z" clip-rule="evenodd"/>
-                </svg>
-              </label>
-
-              <label class="relative cursor-pointer">
-                <input class="peer sr-only" type="radio" name="deposit-payment-method-ui" value="ttcl">
-                <span class="flex min-h-14 items-center gap-2.5 rounded-xl border border-gray-700 bg-gray-950/70 px-3 py-2 pr-8 transition-all peer-checked:border-amber-400/70 peer-checked:bg-amber-400/10 peer-checked:ring-1 peer-checked:ring-amber-400/30 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-amber-400">
-                  <span class="flex h-9 w-14 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white p-1" aria-hidden="true">
-                    <img :src="ttclLogo" alt="" class="max-h-full max-w-full object-contain">
-                  </span>
-                  <span class="min-w-0 flex-1 truncate text-sm font-semibold text-gray-200">TTCL</span>
-                </span>
-                <svg class="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-amber-300 opacity-0 transition-opacity peer-checked:opacity-100" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                  <path fill-rule="evenodd" d="M16.7 5.3a1 1 0 0 1 0 1.4l-7 7a1 1 0 0 1-1.4 0l-3-3a1 1 0 1 1 1.4-1.4L9 11.6l6.3-6.3a1 1 0 0 1 1.4 0Z" clip-rule="evenodd"/>
-                </svg>
-              </label>
+              </span>
+              <div class="min-w-0">
+                <p class="truncate text-base font-bold tracking-wide text-white tabular-nums">{{ userPhone }}</p>
+                <p class="mt-0.5 text-[11px] text-gray-400">Deposit prompt will be sent to this number</p>
+              </div>
             </div>
-            <p class="mt-2 text-[11px] text-gray-500">Method selection is for display only and does not change the current deposit flow.</p>
           </div>
           
           <form @submit.prevent="handleDeposit" class="space-y-4">
@@ -291,11 +235,6 @@
 
 <script setup>
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
-import vodacomLogo from '../../../assets/payments_logo/vodacom-com-brandmark.svg'
-import airtelLogo from '../../../assets/payments_logo/airtel-in-brandmark.svg'
-import mixxLogo from '../../../assets/payments_logo/mixx-co-tz-logo.png'
-import halotelLogo from '../../../assets/payments_logo/halotel-co-tz-logo.png'
-import ttclLogo from '../../../assets/payments_logo/ttcl-co-tz-logo.png'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '../../../stores/auth/authStore'
 import DepositService from '../../../services/deposit/deposit.service'
@@ -327,6 +266,7 @@ const errorMessage = ref('')
 const pendingStatusNote = ref('')
 
 // Computed
+const userPhone = computed(() => authStore.userPhone || authStore.user?.phone_number || authStore.user?.phone || authStore.user?.email || '—')
 const balance = computed(() => authStore.userBalance)
 const formattedBalance = computed(() => {
   return new Intl.NumberFormat('en-TZ', { 
