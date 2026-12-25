@@ -342,7 +342,6 @@ const tabs = [
 const quickLinks = computed(() => {
   const links = [
     { to: '/bets', icon: '📋', label: 'My Bets' },
-    { to: '/transactions', icon: '💳', label: 'Transactions' },
     { to: '/promotions', icon: '🎁', label: 'Promotions' },
   ]
  if (user.value?.role === 'ADMIN' || user.value?.role === 'AGENT') {
