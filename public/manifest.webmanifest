@@ -1,0 +1,25 @@
+{
+  "id": "/",
+  "name": "Prime1Bet",
+  "short_name": "Prime1Bet",
+  "description": "Open Prime1Bet directly from your home screen.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#EFF8FC",
+  "theme_color": "#168FC4",
+  "icons": [
+    {
+      "src": "/prime1bet-mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/prime1bet-mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
