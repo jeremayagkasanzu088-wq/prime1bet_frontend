@@ -19,6 +19,13 @@
         >
           <span class="flex items-center justify-center gap-2">
             {{ tab.label }}
+            <span
+              v-if="tab.badge"
+              class="px-1.5 py-0.5 text-[10px] font-bold rounded-full"
+              :class="activeTab === tab.key ? 'bg-white/20 text-white' : 'bg-[#168FC4] text-white'"
+            >
+              {{ getBadgeCount(tab.key) }}
+            </span>
           </span>
         </button>
       </div>
@@ -126,7 +133,7 @@ const bookingCodeStore = useBookingCodeStore()
 
 // ---- Tabs ----
 const tabs = [
-  { key: 'open', label: 'Open' },
+  { key: 'open', label: 'Open', badge: true },
   { key: 'settled', label: 'Settled' },
   { key: 'virtual', label: 'Virtual' },
   { key: 'jackpot', label: 'Jackpot' },
@@ -147,6 +154,11 @@ const openBets = computed(() => {
 const settledBets = computed(() => {
   return betStore.userBets.filter(b => b.status === 'WON' || b.status === 'LOST' || b.status === 'SETTLED')
 })
+
+const getBadgeCount = (tabKey) => {
+  if (tabKey === 'open') return openBets.value.length
+  return 0
+}
 
 // ---- Methods ----
 const switchTab = (tab) => {
