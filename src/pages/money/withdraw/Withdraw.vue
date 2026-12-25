@@ -286,7 +286,7 @@ const quickWithdrawAmounts = [
   Math.min(MINIMUM_WITHDRAW * 100, MAXIMUM_WITHDRAW),     // 100,000
   Math.min(MINIMUM_WITHDRAW * 500, MAXIMUM_WITHDRAW),     // 500,000
   Math.min(MINIMUM_WITHDRAW * 1000, MAXIMUM_WITHDRAW),    // 1,000,000
-  Math.min(MINIMUM_WITHDRAW * 2500, MAXIMUM_WITHDRAW)     // 2,500,000
+  Math.min(1000000, MAXIMUM_WITHDRAW)                     // 1,000,000
 ]
 
 // Computed
