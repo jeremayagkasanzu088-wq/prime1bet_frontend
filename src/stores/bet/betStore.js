@@ -355,6 +355,14 @@ export const useBetStore = defineStore('betStore', () => {
           }
         }
 
+        // Refresh user balance so the header/wallet update immediately
+        try {
+          const authStore = useAuthStore()
+          await authStore.fetchUserBalance()
+        } catch (balanceErr) {
+          console.warn('Balance refresh after cash out failed:', balanceErr)
+        }
+
         return {
           success: true,
           data: response.data,

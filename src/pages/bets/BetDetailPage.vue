@@ -298,6 +298,8 @@
           v-if="showCashOutModal"
           :bet-id="bet.id"
           :cashout-value="cashoutValue"
+          :stake="stakeAmount"
+          :potential-win="potentialWin"
           @close="showCashOutModal = false"
           @cashed-out="onCashedOut"
         />
@@ -699,9 +701,30 @@ const formatDate = (dateString) => {
 }
 
 // ---- Cashout success handler ----
-const onCashedOut = () => {
-  showCashOutModal.value = false
-  loadBet()
+// Keep the wizard open so the user sees the success step. Refresh the bet in
+// place (without the page loading state) and let the modal close on "Done".
+const onCashedOut = (data) => {
+  const id = route.params.id
+  const updatedBet = betStore.userBets?.find(b => String(b.id) === String(id))
+
+  if (updatedBet) {
+    bet.value = { ...updatedBet }
+    mapSelections(updatedBet.selections || [])
+    return
+  }
+
+  if (data && bet.value) {
+    bet.value = {
+      ...bet.value,
+      ...data,
+      status: data.status || 'SETTLED',
+      result: data.result || 'CASHED_OUT',
+      payout: data.payout ?? data.cashout_amount ?? bet.value.payout,
+      cashout_amount: data.cashout_amount ?? data.payout ?? bet.value.cashout_amount,
+      cashout_value: null
+    }
+    mapSelections(data.selections || bet.value.selections || [])
+  }
 }
 
 // ---- Load Bet ----
