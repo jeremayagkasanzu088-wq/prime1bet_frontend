@@ -9,7 +9,7 @@
       <div class="flex flex-wrap gap-2 sm:gap-3 w-full sm:w-auto">
         <button 
           @click="openCreateModal" 
-          class="flex-1 sm:flex-none px-4 sm:px-6 py-2.5 sm:py-3 bg-gradient-to-r from-amber-500 to-amber-600 text-slate-900 rounded-xl font-bold hover:from-yellow-400 hover:to-yellow-500 transition-all shadow-lg shadow-yellow-500/20 text-sm sm:text-base"
+          class="flex-1 sm:flex-none px-4 sm:px-6 py-2.5 sm:py-3 bg-[#168FC4] text-white border border-[#168FC4] rounded-xl font-bold hover:bg-[#0878B5] hover:border-[#0878B5] transition-colors shadow-lg shadow-[#168FC4]/25 text-sm sm:text-base"
         >
           <span class="flex items-center justify-center gap-1 sm:gap-2">
             <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -21,7 +21,7 @@
         </button>
         <button 
           @click="openBulkModal" 
-          class="flex-1 sm:flex-none px-4 sm:px-6 py-2.5 sm:py-3 bg-gradient-to-r from-amber-500 to-amber-600 text-white rounded-xl font-bold hover:from-amber-400 hover:to-amber-500 transition-all shadow-lg shadow-amber-500/20 text-sm sm:text-base"
+          class="flex-1 sm:flex-none px-4 sm:px-6 py-2.5 sm:py-3 bg-[#173247] text-white border border-[#284A60] rounded-xl font-bold hover:bg-[#1E3D55] hover:border-[#168FC4] transition-colors shadow-lg shadow-black/25 text-sm sm:text-base"
         >
           <span class="flex items-center justify-center gap-1 sm:gap-2">
             <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -33,7 +33,7 @@
         </button>
         <button 
           @click="openGenerateModal" 
-          class="flex-1 sm:flex-none px-4 sm:px-6 py-2.5 sm:py-3 bg-gradient-to-r from-amber-500 to-amber-600 text-slate-900 rounded-xl font-bold hover:from-yellow-400 hover:to-yellow-500 transition-all shadow-lg shadow-amber-500/20 text-sm sm:text-base"
+          class="flex-1 sm:flex-none px-4 sm:px-6 py-2.5 sm:py-3 bg-[#0878B5] text-white border border-[#0878B5] rounded-xl font-bold hover:bg-[#168FC4] hover:border-[#168FC4] transition-colors shadow-lg shadow-[#0878B5]/25 text-sm sm:text-base"
         >
           <span class="flex items-center justify-center gap-1 sm:gap-2">
             <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
