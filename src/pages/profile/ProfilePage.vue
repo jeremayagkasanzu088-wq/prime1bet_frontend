@@ -44,13 +44,13 @@
             <p class="text-sm font-mono text-gray-400 font-medium tracking-wide">
               +{{ user.phone_number }}
             </p>
-            <span class="px-2 py-0.5 rounded-full text-[8px] font-bold bg-amber-500/10 text-amber-400 border border-amber-500/20 uppercase tracking-wider">verified</span>
+            <span class="text-[10px] font-bold text-[#35B8EA] uppercase tracking-wider">verified</span>
           </div>
 
           <!-- Action Buttons -->
           <div class="flex items-center gap-3">
             <RouterLink to="/deposite"
-              class="flex-1 flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-sm font-bold bg-[#168FC4] border border-[#168FC4] text-white hover:bg-[#0878B5] hover:border-[#0878B5] hover:shadow-[0_0_25px_rgba(22,143,196,0.25)] transition-all duration-300 group">
+              class="flex-1 flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-sm font-bold bg-[#173247] border border-[#284A60] text-[#D8EAF2] hover:bg-[#1E3D55] hover:border-[#168FC4] hover:text-white transition-all duration-300 group">
               <svg class="w-4 h-4 transition-transform group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
               Deposit
             </RouterLink>
