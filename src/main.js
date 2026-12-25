@@ -7,9 +7,6 @@ import piniaPluginPersistedstate from 'pinia-plugin-persistedstate'
 
 import './style.css'
 import App from './App.vue'
-import { initializeTheme } from './composables/useTheme.js'
-
-initializeTheme()
 
 const pinia = createPinia()
 pinia.use(piniaPluginPersistedstate)

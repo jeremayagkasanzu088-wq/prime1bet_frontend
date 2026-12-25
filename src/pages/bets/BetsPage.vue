@@ -7,25 +7,18 @@
     
 
       <!-- Tabs -->
-      <div class="prime-bets-tabs flex gap-1 p-1 bg-amber-100/60 rounded-xl border border-gray-200 mb-6 overflow-x-auto">
+      <div class="prime-bets-tabs flex gap-1 p-1 bg-[#173247] rounded-xl border border-[#284A60] mb-6 overflow-x-auto">
         <button
           v-for="tab in tabs"
           :key="tab.key"
           @click="switchTab(tab.key)"
-          class="flex-1 px-4 py-2.5 text-sm font-semibold rounded-lg transition-all duration-200 whitespace-nowrap"
+          class="flex-1 px-4 py-2.5 text-sm font-semibold rounded-lg transition-colors duration-200 whitespace-nowrap"
           :class="activeTab === tab.key
-            ? 'bg-gradient-to-r from-amber-600/60 to-amber-700/60 text-white shadow-lg shadow-amber-600/25'
-            : 'text-gray-500 hover:text-white hover:bg-gray-100'"
+            ? 'bg-[#168FC4] text-white shadow-md shadow-black/20'
+            : 'text-[#D8EAF2] hover:text-white hover:bg-white/10'"
         >
           <span class="flex items-center justify-center gap-2">
             {{ tab.label }}
-            <span 
-              v-if="tab.badge && getBadgeCount(tab.key) > 0"
-              class="px-1.5 py-0.5 text-[10px] font-bold rounded-full"
-              :class="activeTab === tab.key ? 'bg-white/20 text-white' : 'bg-amber-600 text-white'"
-            >
-              {{ getBadgeCount(tab.key) }}
-            </span>
           </span>
         </button>
       </div>
@@ -133,8 +126,8 @@ const bookingCodeStore = useBookingCodeStore()
 
 // ---- Tabs ----
 const tabs = [
-  { key: 'open', label: 'Open', badge: true },
-  { key: 'settled', label: 'Settled', badge: true },
+  { key: 'open', label: 'Open' },
+  { key: 'settled', label: 'Settled' },
   { key: 'virtual', label: 'Virtual' },
   { key: 'jackpot', label: 'Jackpot' },
 ]
@@ -154,12 +147,6 @@ const openBets = computed(() => {
 const settledBets = computed(() => {
   return betStore.userBets.filter(b => b.status === 'WON' || b.status === 'LOST' || b.status === 'SETTLED')
 })
-
-const getBadgeCount = (tabKey) => {
-  if (tabKey === 'open') return openBets.value.length
-  if (tabKey === 'settled') return settledBets.value.length
-  return 0
-}
 
 // ---- Methods ----
 const switchTab = (tab) => {

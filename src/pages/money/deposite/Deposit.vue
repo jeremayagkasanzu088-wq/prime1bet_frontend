@@ -450,18 +450,6 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
- :global(html[data-theme="light"]) #deposit-submit {
-  background-image: linear-gradient(to right, #f59e0b, #fbbf24) !important;
-  color: #111827 !important;
-}
-
-:global(html[data-theme="light"]) #deposit-submit:disabled {
-  background-image: linear-gradient(to right, #fde68a, #fef3c7) !important;
-  border: 1px solid #f59e0b;
-  color: #78350f !important;
-  opacity: 0.9;
-}
-
 @keyframes fadeIn {
   from {
     opacity: 0;

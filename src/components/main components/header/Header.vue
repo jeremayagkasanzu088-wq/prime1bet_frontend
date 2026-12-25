@@ -39,43 +39,6 @@
           LIVE
         </RouterLink>
 
-        <button
-          type="button"
-          class="rounded-lg p-2 text-gray-300 transition-colors hover:bg-white/10 hover:text-white"
-          :aria-label="theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'"
-          :aria-pressed="theme === 'light'"
-          :title="theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'"
-          @click="toggleTheme"
-        >
-          <svg
-            v-if="theme === 'dark'"
-            class="h-4 w-4"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <circle cx="12" cy="12" r="4" />
-            <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
-          </svg>
-          <svg
-            v-else
-            class="h-4 w-4"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z" />
-          </svg>
-        </button>
-
         <button 
           @click="toggleSearch" 
           class="text-gray-300 hover:text-white hover:bg-white/10 rounded-lg transition-all duration-200 p-2"
@@ -147,7 +110,7 @@
             <Transition name="dropdown">
               <div
                 v-if="dropdownOpen"
-                class="absolute right-0 top-12 w-52 bg-[#1E1E1E] border border-[#2A2A2A] rounded-[14px] shadow-[0_8px_32px_rgba(0,0,0,0.6)] overflow-hidden py-1"
+                class="absolute right-0 top-12 w-52 bg-[#173247] border border-[#284A60] rounded-[14px] shadow-[0_8px_32px_rgba(0,0,0,0.6)] overflow-hidden py-1"
               >
                 <div class="px-4 py-3 border-b border-[#2A2A2A]">
                   <p class="text-xs text-[#606060] mt-0.5">{{ user?.phone_number || user?.phone || user?.email || 'User' }}</p>
@@ -294,7 +257,6 @@ import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { useNotificationStore } from '../../../stores/notifications.store'
 import { useMatchStore } from '../../../stores/match/useMatchStore.js'
 import socketService from '../../../services/socket/socket.service'
-import { useTheme } from '../../../composables/useTheme.js'
 
 const props = defineProps({
   isLoggedIn: { type: Boolean, default: false },
@@ -307,7 +269,6 @@ const emit = defineEmits(['toggle-sidebar', 'logout'])
 const route = useRoute()
 const router = useRouter()
 const matchStore = useMatchStore()
-const { theme, toggleTheme } = useTheme()
 
 // ---- Search State ----
 const isSearchOpen = ref(false)
