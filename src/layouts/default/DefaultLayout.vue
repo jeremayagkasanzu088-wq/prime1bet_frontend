@@ -169,10 +169,17 @@ watch(
   () => authStore.isLoggedIn,
   async (loggedIn) => {
     if (loggedIn) {
-      await betStore.fetchWinNotifications()
+      // Load bets immediately on login/refresh so the BottomNav "My Bets"
+      // badge shows open bets without having to open the Bets tab first.
+      await Promise.allSettled([
+        betStore.fetchWinNotifications(),
+        betStore.fetchBetHistory()
+      ])
       showNextCelebration()
     } else {
       currentCelebrationWin.value = null
+      betStore.betHistory = []
+      betStore.winNotifications = []
     }
   },
   { immediate: true }
