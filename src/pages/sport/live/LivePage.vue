@@ -1,13 +1,13 @@
 <!-- SportsPage.vue -->
 <template>
-  <div class="mx-auto bg-gray-950 pb-10">
+  <div class="live-page mx-auto bg-white pb-10">
     <!-- Loading State -->
     <SportsPageSkeleton v-if="isLoading" />
     
     <!-- Actual Content -->
     <template v-else>
       <!-- ══ SPORTS FILTER TABS ══ -->
-      <div class="sticky top-0 z-20 bg-gray-950 border-b border-gray-800 shadow-sm">
+      <div class="sticky top-0 z-20 live-tabs-bar border-b border-gray-200 shadow-sm">
         <div class="max-w-7xl mx-auto px-4">
           <div class="flex overflow-x-auto gap-1 py-2 scrollbar-hide">
             <button
@@ -16,8 +16,8 @@
               @click="selectedSport = sport.id"
               class="flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all duration-200 flex-shrink-0"
               :class="selectedSport === sport.id
-                ? 'bg-amber-600 text-white shadow-md shadow-amber-500/30'
-                : 'text-gray-300 hover:bg-gray-800 hover:text-white'"
+                ? 'live-tab-active text-white shadow-md'
+                : 'text-gray-600 hover:bg-gray-100 hover:text-[#173247]'"
             >
               <span>{{ sport.icon }}</span>
               {{ sport.name }}
@@ -40,7 +40,7 @@
         <!-- No Live Matches -->
         <div v-if="filteredGames.length === 0" class="text-center py-12">
           <div class="text-5xl mb-3">🏟️</div>
-          <p class="text-gray-400 text-sm">No live matches available for this sport right now</p>
+          <p class="text-gray-600 text-sm">No live matches available for this sport right now</p>
           <p class="text-gray-500 text-xs mt-1">Check back soon when matches begin</p>
         </div>
 
@@ -183,6 +183,19 @@ onUnmounted(() => {
 </script>
 
 <style scoped>
+/* White live page (light theme) */
+.live-page {
+  background-color: #ffffff;
+  min-height: 100vh;
+}
+.live-tabs-bar {
+  background-color: #ffffff;
+}
+.live-tab-active {
+  background-color: #168fc4;
+  box-shadow: 0 4px 12px rgba(22, 143, 196, 0.3);
+}
+
 /* Hide scrollbar for filter tabs */
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
@@ -197,14 +210,14 @@ onUnmounted(() => {
   width: 4px;
 }
 ::-webkit-scrollbar-track {
-  background: #1a1a1a;
+  background: #f1f5f9;
 }
 ::-webkit-scrollbar-thumb {
-  background: #4a4a4a;
+  background: #cbd5e1;
   border-radius: 10px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #6b7280;
+  background: #94a3b8;
 }
 
 /* Animations */

@@ -24,13 +24,6 @@
         >
           FT
         </span>
-        <span
-          v-else-if="isLive"
-          class="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wide text-[#F59E0B]"
-        >
-          <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-[#F59E0B]" />
-          Live
-        </span>
       </div>
 
       <button
@@ -234,12 +227,12 @@ const displayTime = computed(() => {
       ?? props.game._raw?.live_minute
       ?? props.game._raw?.elapsed_minute
     if (elapsedValue !== undefined && elapsedValue !== null) {
-      return formatLivePeriodTime(elapsedValue) || 'LIVE'
+      return formatLivePeriodTime(elapsedValue) || ''
     }
 
     // API matches: usikokotoe dakika kwa saa. Tumia dakika ya provider tu;
-    // kama haipo, onyesha LIVE ili kusiwe na tofauti kati ya kurasa.
-    if ((props.game.source || props.game._raw?.source) === 'FOOTBALL_API') return 'LIVE'
+    // kama haipo, usionyeshe neno LIVE kwenye card.
+    if ((props.game.source || props.game._raw?.source) === 'FOOTBALL_API') return ''
 
     if (typeof props.game.time === 'string' && props.game.time.includes("'")) {
       return formatLivePeriodTime(props.game.time) || props.game.time
@@ -256,11 +249,11 @@ const displayTime = computed(() => {
         const elapsedMinutes = wallMinutes > firstHalfEnd + halftimeBreak
           ? wallMinutes - halftimeBreak
           : Math.min(wallMinutes, firstHalfEnd)
-        return formatLivePeriodTime(elapsedMinutes) || 'LIVE'
+        return formatLivePeriodTime(elapsedMinutes) || ''
       }
     }
 
-    return 'LIVE'
+    return ''
   }
 
   // UPCOMING MATCH DISPLAY FORMAT
