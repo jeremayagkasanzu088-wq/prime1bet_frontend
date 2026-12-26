@@ -48,7 +48,8 @@ export const useAuthStore = defineStore('auth', {
     userRole: (state) => state.user.role,
     userId: (state) => state.user.id,
     
-    isAdmin: (state) => state.user.role === 'ADMIN',
+    isAdmin: (state) => state.user.role === 'ADMIN' || state.user.role === 'SUPER_ADMIN',
+    isSuperAdmin: (state) => state.user.role === 'SUPER_ADMIN',
     isAgent: (state) => state.user.role === 'AGENT',
     isUser: (state) => state.user.role === 'USER',
     

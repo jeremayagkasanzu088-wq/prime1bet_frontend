@@ -203,7 +203,7 @@ const routes = [
     component: AdminLayout,
     meta: { 
       requiresAuth: true, 
-      requiresRole: ['ADMIN', 'AGENT'] // 👈 Tumoruhusu zote mbili hapa
+      requiresRole: ['ADMIN', 'SUPER_ADMIN', 'AGENT'] // 👈 Tumoruhusu zote mbili hapa
     },
     children: [
       {
@@ -213,7 +213,7 @@ const routes = [
         meta: { 
           title: "Admin Dashboard", 
           requiresAuth: true, 
-          requiresRole: ['ADMIN', 'AGENT'] 
+          requiresRole: ['ADMIN', 'SUPER_ADMIN', 'AGENT'] 
         },
       },
       {
@@ -223,7 +223,7 @@ const routes = [
         meta: { 
           title: "Manage Users", 
           requiresAuth: true, 
-          requiresRole: ['ADMIN', 'AGENT'] 
+          requiresRole: ['ADMIN', 'SUPER_ADMIN', 'AGENT'] 
         },
       },
       {
@@ -233,7 +233,7 @@ const routes = [
         meta: { 
           title: "All Bets", 
           requiresAuth: true, 
-          requiresRole: ['ADMIN', 'AGENT'] 
+          requiresRole: ['ADMIN', 'SUPER_ADMIN', 'AGENT'] 
         },
       },
       {
@@ -243,7 +243,7 @@ const routes = [
         meta: { 
           title: "Booking Codes", 
           requiresAuth: true, 
-          requiresRole: ['ADMIN', 'AGENT'] 
+          requiresRole: ['ADMIN', 'SUPER_ADMIN', 'AGENT'] 
         },
       },
       {
@@ -253,7 +253,7 @@ const routes = [
         meta: { 
           title: "Notifications", 
           requiresAuth: true, 
-          requiresRole: ['ADMIN', 'AGENT'] 
+          requiresRole: ['ADMIN', 'SUPER_ADMIN', 'AGENT'] 
         },
       },
       {
@@ -263,7 +263,7 @@ const routes = [
         meta: { 
           title: "Settings", 
           requiresAuth: true, 
-          requiresRole: ['ADMIN', 'AGENT'] 
+          requiresRole: ['ADMIN', 'SUPER_ADMIN', 'AGENT'] 
         },
       },
       {
@@ -273,7 +273,7 @@ const routes = [
         meta: { 
           title: "Fixtures", 
           requiresAuth: true, 
-          requiresRole: ['ADMIN', 'AGENT'] 
+          requiresRole: ['ADMIN', 'SUPER_ADMIN', 'AGENT'] 
         },
       },
       {
@@ -283,7 +283,7 @@ const routes = [
         meta: {
           title: "Hero Banner",
           requiresAuth: true,
-          requiresRole: ['ADMIN', 'AGENT']
+          requiresRole: ['ADMIN', 'SUPER_ADMIN', 'AGENT']
         },
       },
       {
@@ -293,7 +293,7 @@ const routes = [
         meta: {
           title: "Deposits",
           requiresAuth: true,
-          requiresRole: ['ADMIN']
+          requiresRole: ['ADMIN', 'SUPER_ADMIN']
         },
       },
     ],
@@ -374,7 +374,10 @@ router.beforeEach(async (to, from, next) => {
     const allowedRolesArray = Array.isArray(requiredRoles) ? requiredRoles : [requiredRoles];
     
     // Check kama user's role ipo kwenye allowedRolesArray
-    if (!allowedRolesArray.includes(userRole)) {
+    // (SUPER_ADMIN ana access sawa na ADMIN kwenye routes zote za admin)
+    const hasAccess = allowedRolesArray.includes(userRole)
+      || (userRole === 'SUPER_ADMIN' && allowedRolesArray.includes('ADMIN'))
+    if (!hasAccess) {
       console.log(`⛔ Access denied: Allowed roles: [${allowedRolesArray.join(', ')}], but user has '${userRole}'`);
       
       // Ukimzuia asiyeingia

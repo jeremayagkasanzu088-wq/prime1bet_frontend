@@ -344,7 +344,7 @@ const quickLinks = computed(() => {
     { to: '/bets', icon: '📋', label: 'My Bets' },
     { to: '/promotions', icon: '🎁', label: 'Promotions' },
   ]
- if (user.value?.role === 'ADMIN' || user.value?.role === 'AGENT') {
+ if (['ADMIN', 'SUPER_ADMIN', 'AGENT'].includes(user.value?.role)) {
   links.push({ to: '/admin', icon: '🛠️', label: 'Admin Panel' })
 }
   return links

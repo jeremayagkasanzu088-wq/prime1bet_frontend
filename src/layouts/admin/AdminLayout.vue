@@ -136,7 +136,7 @@
             <div class="flex items-center gap-2 lg:gap-3">
               <div class="text-right hidden sm:block">
                 <p class="text-xs lg:text-sm font-semibold text-white truncate max-w-[120px] lg:max-w-[200px]">{{ adminName }}</p>
-                <p class="text-[10px] lg:text-xs text-gray-500">Administrator</p>
+                <p class="text-[10px] lg:text-xs text-gray-500">{{ authStore.isSuperAdmin ? 'Super Administrator' : 'Administrator' }}</p>
               </div>
               <div class="w-8 h-8 lg:w-10 lg:h-10 rounded-full bg-gradient-to-br from-amber-500 to-amber-600 flex items-center justify-center flex-shrink-0">
                 <span class="text-base lg:text-lg">👑</span>

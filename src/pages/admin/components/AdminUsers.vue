@@ -89,9 +89,10 @@
               <td class="px-6 py-4">
                 <span class="px-3 py-1 rounded-full text-xs font-medium border"
                   :class="{
-                    'bg-amber-500/10 text-amber-400 border-amber-500/20': user.role === 'ADMIN',
+                    'bg-purple-500/15 text-purple-300 border-purple-400/30': user.role === 'SUPER_ADMIN',
+                    'bg-[#168FC4]/15 text-[#35B8EA] border-[#168FC4]/30': user.role === 'ADMIN',
                     'bg-blue-500/10 text-blue-400 border-blue-500/20': user.role === 'AGENT',
-                    'bg-gray-500/10 text-gray-400 border-gray-300': user.role === 'USER'
+                    'bg-gray-500/10 text-gray-400 border-gray-300': !user.role || user.role === 'USER'
                   }"
                 >
                   {{ user.role || 'USER' }}
@@ -101,7 +102,7 @@
               <td class="px-6 py-4 text-amber-400 text-sm">TZS {{ formatMoney(user.totalWon || 0) }}</td>
               <td class="px-6 py-4 text-gray-500 text-sm">{{ formatDate(user.createdAt) }}</td>
               <td class="px-6 py-4">
-                <div class="flex gap-2">
+                <div class="flex flex-wrap items-center gap-1.5">
                   <button @click="openAdjustBalanceModal(user)" 
                           class="p-1.5 text-gray-400 hover:text-amber-400 transition-colors rounded-lg hover:bg-[#2A2A2A]" 
                           title="Adjust Balance">
@@ -117,17 +118,37 @@
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
                     </svg>
                   </button>
-                  <button
-                    @click="toggleAdminRole(user)"
-                    :disabled="roleUpdateUserId === user.id || user.id === authStore.userId"
-                    class="px-2 py-1 text-xs text-amber-400 hover:text-amber-300 transition-colors rounded-lg hover:bg-[#2A2A2A] disabled:opacity-50 disabled:cursor-not-allowed"
-                    :title="user.id === authStore.userId ? 'You cannot change your own admin role' : ''"
+
+                  <span
+                    v-if="user.role === 'SUPER_ADMIN'"
+                    class="px-2 py-1 text-[11px] font-semibold text-purple-300 bg-purple-500/10 border border-purple-400/30 rounded-lg cursor-not-allowed"
+                    title="Super Admin hawezi kuondolewa"
                   >
-                    {{ roleUpdateUserId === user.id ? 'Saving...' : user.role === 'ADMIN' ? 'Revoke admin' : 'Make admin' }}
-                  </button>
+                    🔒 Protected
+                  </span>
+                  <template v-else>
+                    <span v-if="user.id === authStore.userId" class="px-1 text-[11px] text-gray-500 italic">You</span>
+                    <button
+                      v-else
+                      @click="toggleAdminRole(user)"
+                      :disabled="roleUpdateUserId === user.id"
+                      class="px-2 py-1 text-xs text-[#35B8EA] hover:text-white bg-[#168FC4]/10 hover:bg-[#168FC4]/25 border border-[#168FC4]/30 transition-colors rounded-lg disabled:opacity-50 disabled:cursor-not-allowed"
+                    >
+                      {{ roleUpdateUserId === user.id ? 'Saving...' : user.role === 'ADMIN' ? 'Revoke admin' : 'Make admin' }}
+                    </button>
+                    <button
+                      @click="makeSuperAdmin(user)"
+                      :disabled="roleUpdateUserId === user.id"
+                      class="px-2 py-1 text-xs text-purple-300 hover:text-white bg-purple-500/10 hover:bg-purple-500/25 border border-purple-400/30 transition-colors rounded-lg disabled:opacity-50 disabled:cursor-not-allowed"
+                    >
+                      Make super admin
+                    </button>
+                  </template>
+
                   <button @click="openDeleteModal(user)" 
-                          class="p-1.5 text-gray-400 hover:text-red-400 transition-colors rounded-lg hover:bg-[#2A2A2A]" 
-                          title="Delete User">
+                          :disabled="user.role === 'SUPER_ADMIN' || user.id === authStore.userId"
+                          class="p-1.5 text-gray-400 hover:text-red-400 transition-colors rounded-lg hover:bg-[#2A2A2A] disabled:opacity-40 disabled:cursor-not-allowed" 
+                          :title="user.role === 'SUPER_ADMIN' ? 'Super Admin cannot be deleted' : user.id === authStore.userId ? 'You cannot delete your own account' : 'Delete User'">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
                     </svg>
@@ -204,9 +225,10 @@
               <p class="text-xs text-gray-500 uppercase tracking-wider mb-1">Role</p>
               <span class="px-3 py-1 rounded-full text-xs font-medium border inline-block"
                 :class="{
-                  'bg-amber-500/10 text-amber-400 border-amber-500/20': selectedUser?.role === 'ADMIN',
+                  'bg-purple-500/15 text-purple-300 border-purple-400/30': selectedUser?.role === 'SUPER_ADMIN',
+                  'bg-[#168FC4]/15 text-[#35B8EA] border-[#168FC4]/30': selectedUser?.role === 'ADMIN',
                   'bg-blue-500/10 text-blue-400 border-blue-500/20': selectedUser?.role === 'AGENT',
-                  'bg-gray-500/10 text-gray-200 border-gray-300': selectedUser?.role !== 'ADMIN' && selectedUser?.role !== 'AGENT'
+                  'bg-gray-500/10 text-gray-200 border-gray-300': !['SUPER_ADMIN', 'ADMIN', 'AGENT'].includes(selectedUser?.role)
                 }"
               >
                 {{ selectedUser?.role || 'USER' }}
@@ -491,12 +513,17 @@ function closeBalanceModal() {
 
 // ── Delete Modal ───────────────────────────────────────────────────────────
 function openDeleteModal(user) {
+  if (!user || user.role === 'SUPER_ADMIN' || user.id === authStore.userId) return
   selectedUser.value = user
   showDeleteModal.value = true
 }
 
 async function confirmDeleteUser() {
   if (!selectedUser.value) return
+  if (selectedUser.value.role === 'SUPER_ADMIN') {
+    alert('Super Admin cannot be deleted')
+    return
+  }
   
   const result = await manageUsersStore.removeUser(selectedUser.value.id)
   
@@ -518,15 +545,25 @@ function closeDeleteModal() {
   }, 300)
 }
 
-async function toggleAdminRole(user) {
-  const role = user.role === 'ADMIN' ? 'USER' : 'ADMIN'
-  const action = role === 'ADMIN' ? 'grant admin access to' : 'remove admin access from'
-  if (!window.confirm(`Are you sure you want to ${action} ${user.phone_number}?`)) return
+async function applyUserRole(user, role, actionText) {
+  if (!user) return
+  if (user.role === 'SUPER_ADMIN') {
+    alert('Super Admin cannot be revoked or changed')
+    return
+  }
+  if (user.id === authStore.userId && role !== 'SUPER_ADMIN') {
+    alert('You cannot remove or change your own admin role')
+    return
+  }
+  if (!window.confirm(`Are you sure you want to ${actionText} ${user.phone_number}?`)) return
 
   roleUpdateUserId.value = user.id
   try {
     const result = await manageUsersStore.updateUserRole(user.id, role)
     if (result.success) {
+      if (user.id === authStore.userId) {
+        await authStore.fetchUserProfile()
+      }
       alert(`User role updated to ${role}`)
     } else {
       alert(result.message || 'Failed to update user role')
@@ -534,6 +571,16 @@ async function toggleAdminRole(user) {
   } finally {
     roleUpdateUserId.value = null
   }
+}
+
+async function toggleAdminRole(user) {
+  const role = user.role === 'ADMIN' ? 'USER' : 'ADMIN'
+  const actionText = role === 'ADMIN' ? 'grant admin access to' : 'remove admin access from'
+  await applyUserRole(user, role, actionText)
+}
+
+async function makeSuperAdmin(user) {
+  await applyUserRole(user, 'SUPER_ADMIN', 'make SUPER ADMIN')
 }
 
 // ── Lifecycle ──────────────────────────────────────────────────────────────
