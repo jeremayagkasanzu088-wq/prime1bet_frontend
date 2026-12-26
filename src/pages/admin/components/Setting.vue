@@ -55,8 +55,9 @@
       <h3 class="text-lg font-bold text-white mb-1">💳 Payment Gateway (Deposit)</h3>
       <p class="text-xs text-gray-500 mb-6">
         Choose which provider is used for customer DEPOSITS. When one provider is having
-        issues, switch to another (DaliPay / PalmPesa / Snipe / AnyPay / TrivaPesa) -
+        issues, switch to another (SafarisPay / DaliPay / PalmPesa / Snipe / AnyPay / TrivaPesa) -
         customers can keep depositing without interruption. (Withdraw is not affected.)
+        SafarisPay is the default deposit gateway and supports M-Pesa, Tigo Pesa, Airtel Money, HaloPesa and Card.
       </p>
 
       <div v-if="loading" class="py-10 text-center text-gray-500 text-sm">Loading gateway...</div>
@@ -135,9 +136,11 @@
     <div class="bg-[#1A1A1A] rounded-2xl border border-[#2A2A2A] p-6">
       <h3 class="text-lg font-bold text-white mb-1">🔑 Provider API Keys</h3>
       <p class="text-xs text-gray-500 mb-6">
-        Update each provider's API keys (DaliPay / PalmPesa / Snipe / AnyPay / TrivaPesa) directly
+        Update each provider's API keys (SafarisPay / DaliPay / PalmPesa / Snipe / AnyPay / TrivaPesa) directly
         from here. They are saved to the database and take effect immediately - no server
-        restart required. For DaliPay, callbackSecret is the "callback secret" from their
+        restart required. For SafarisPay, clientId is X-Client-Id, apiSecret is X-Api-Secret,
+        and webhookSecret is used to verify X-SafarisPay-Signature on the callback
+        <code>/api/money/safarispay-webhook</code>. For DaliPay, callbackSecret is the "callback secret" from their
         dashboard webhook settings (used to verify X-Signature).
       </p>
 
@@ -191,6 +194,29 @@
             {{ savingKey === key ? 'Updating...' : '💾 Update API Keys' }}
           </button>
         </div>
+      </div>
+    </div>
+
+    <!-- SafarisPay Reconciliation -->
+    <div class="bg-[#1A1A1A] rounded-2xl border border-[#2A2A2A] p-6">
+      <h3 class="text-lg font-bold text-white mb-1">🛫 SafarisPay Reconciliation</h3>
+      <p class="text-xs text-gray-500 mb-4">
+        Force the server to check every PENDING SafarisPay charge
+        (merchant_api.get_charge) and credit any that have completed. Use this if a
+        customer completed payment but their balance was not increased.
+      </p>
+      <button
+        @click="runSafarisPayReconcile"
+        :disabled="safarispayReconciling"
+        class="px-4 py-2.5 rounded-lg text-sm font-bold transition-all duration-300 disabled:opacity-40 disabled:cursor-not-allowed bg-gradient-to-r from-sky-500 to-sky-600 text-white hover:from-sky-600 hover:to-sky-700"
+      >
+        {{ safarispayReconciling ? 'Checking...' : '🛫 Reconcile SafarisPay Deposits' }}
+      </button>
+      <div v-if="safarispayReconcileResult" class="mt-4 text-xs text-gray-400 leading-relaxed">
+        Pending: <span class="font-bold text-white">{{ safarispayReconcileResult.pending }}</span> ·
+        Completed: <span class="font-bold text-amber-400">{{ safarispayReconcileResult.completed }}</span> ·
+        Failed: <span class="font-bold text-amber-400">{{ safarispayReconcileResult.failed }}</span> ·
+        Tracked: <span class="font-bold text-gray-200">{{ safarispayReconcileResult.tracked }}</span>
       </div>
     </div>
 
@@ -269,7 +295,7 @@
       <ul class="text-xs text-gray-500 space-y-1.5 list-disc list-inside">
         <li>Changes take effect immediately - no server restart required.</li>
         <li>Deposits started with the previous provider continue to be tracked until completion.</li>
-        <li>When the server restarts, the deposit gateway reverts to <b>TrivaPesa</b> (default).</li>
+        <li>When the server restarts, the deposit gateway reverts to <b>SafarisPay</b> (default).</li>
         <li>API keys are edited on the site and stored in the database, not hardcoded.</li>
         <li>If one provider has issues, simply switch to another - nothing else changes.</li>
       </ul>
@@ -426,6 +452,33 @@ const dalipayReconcileResult = ref(null)
 const trivapesaReconciling = ref(false)
 const trivapesaReconcileResult = ref(null)
 
+const safarispayReconciling = ref(false)
+const safarispayReconcileResult = ref(null)
+
+const performSafarisPayReconcile = async () => {
+  safarispayReconciling.value = true
+  safarispayReconcileResult.value = null
+  const result = await PaymentGatewayService.reconcileSafarisPay()
+  safarispayReconciling.value = false
+  if (result.success && result.data) {
+    safarispayReconcileResult.value = result.data
+    toast.success('✅ SafarisPay reconciliation completed', { position: 'bottom-right', timeout: 5000 })
+  } else {
+    toast.error(result.message || 'Failed to reconcile SafarisPay', { position: 'bottom-right', timeout: 4000 })
+  }
+}
+
+const runSafarisPayReconcile = () => {
+  if (safarispayReconciling.value) return
+  openConfirm({
+    icon: '🛫',
+    title: 'Run SafarisPay Reconciliation',
+    message: 'Force SafarisPay reconciliation now? It will check all PENDING charges and credit completed ones.',
+    confirmLabel: 'Run Now',
+    onConfirm: performSafarisPayReconcile,
+  })
+}
+
 const performTrivaPesaReconcile = async () => {
   trivapesaReconciling.value = true
   trivapesaReconcileResult.value = null
@@ -499,6 +552,7 @@ const runReconcile = () => {
 }
 
 const credentialFields = (gateway) => {
+  if (gateway === 'safarispay') return ['clientId', 'apiSecret', 'webhookSecret', 'baseUrl']
   if (gateway === 'dalipay') return ['publicKey', 'secretKey', 'callbackSecret', 'baseUrl']
   if (gateway === 'palmpesa') return ['apiToken', 'userId', 'baseUrl']
   if (gateway === 'trivapesa') return ['apiKey', 'webhookSecret', 'baseUrl']
@@ -506,6 +560,7 @@ const credentialFields = (gateway) => {
 }
 
 const GATEWAY_META = {
+  safarispay: { icon: '🛫', tagline: 'Mobile money & card (default)', fieldsHint: 'clientId · apiSecret · webhookSecret · baseUrl' },
   dalipay: { icon: '💠', tagline: 'Mobile money collections (USSD)', fieldsHint: 'publicKey · secretKey · callbackSecret · baseUrl' },
   palmpesa: { icon: '🌴', tagline: 'M-Pesa wall-initiated', fieldsHint: 'apiToken · userId · baseUrl' },
   snipe: { icon: '⚡', tagline: 'Mobile money USSD push', fieldsHint: 'apiKey · baseUrl' },
@@ -516,7 +571,8 @@ const GATEWAY_META = {
 const gatewayMeta = (key) => GATEWAY_META[key] || { icon: '💳', tagline: '', fieldsHint: '' }
 
 const gatewayDesc = (key) => {
-  if (key === 'trivapesa') return 'Default. New deposits will go through TrivaPesa (collections/USSD push).'
+  if (key === 'safarispay') return 'Default. New deposits will go through SafarisPay (M-Pesa, Tigo Pesa, Airtel Money, HaloPesa, Card).'
+  if (key === 'trivapesa') return 'Click to enable - new deposits will go through TrivaPesa (collections/USSD push).'
   if (key === 'dalipay') return 'Click to enable - new deposits will go through DaliPay (collection + USSD push).'
   if (key === 'anypay') return 'Click to enable - new deposits will go through AnyPay.'
   if (key === 'snipe') return 'Click to enable - new deposits will go through Snipe.'

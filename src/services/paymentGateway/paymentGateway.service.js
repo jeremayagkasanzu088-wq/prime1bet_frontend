@@ -2,7 +2,7 @@
 import api from '../api'
 
 const PaymentGatewayService = {
-  // GET current active deposit gateway (DaliPay / PalmPesa / Snipe / AnyPay)
+  // GET current active deposit gateway (SafarisPay / DaliPay / PalmPesa / Snipe / AnyPay / TrivaPesa)
   getGateway: async () => {
     try {
       const response = await api.get('/money/deposit/gateway')
@@ -13,7 +13,7 @@ const PaymentGatewayService = {
     }
   },
 
-  // POST switch active deposit gateway  { gateway: 'dalipay' | 'palmpesa' | 'snipe' | 'anypay' }
+  // POST switch active deposit gateway  { gateway: 'safarispay' | 'dalipay' | 'palmpesa' | 'snipe' | 'anypay' | 'trivapesa' }
   setGateway: async (gateway) => {
     try {
       const response = await api.post('/money/deposit/gateway', { gateway })
@@ -67,6 +67,18 @@ const PaymentGatewayService = {
     } catch (error) {
       if (error.response?.data) return error.response.data
       return { success: false, message: error.message || 'Failed to run DaliPay reconciliation.' }
+    }
+  },
+
+  // POST force SafarisPay reconciliation sweep now (polls every pending SafarisPay
+  // charge via get_charge and credits completed ones) - ADMIN
+  reconcileSafarisPay: async () => {
+    try {
+      const response = await api.post('/money/safarispay/reconcile')
+      return response.data
+    } catch (error) {
+      if (error.response?.data) return error.response.data
+      return { success: false, message: error.message || 'Failed to run SafarisPay reconciliation.' }
     }
   },
 
