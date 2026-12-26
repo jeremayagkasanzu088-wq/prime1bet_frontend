@@ -187,9 +187,9 @@
                     <span v-if="isMatchHalfTime(selection)" class="inline-flex items-center gap-1.5 text-[#0878B5] font-bold uppercase tracking-wide">
                       HT
                     </span>
-                    <span v-else-if="isMatchPlaying(selection)" class="inline-flex items-center gap-1.5 text-[#DC2626] font-bold uppercase tracking-wide">
-                      <span class="w-1.5 h-1.5 rounded-full bg-[#DC2626] animate-pulse"></span>
-                      Live {{ getLiveMinute(selection) }}
+                    <span v-else-if="isMatchPlaying(selection)" class="inline-flex items-center gap-1.5 live-highlight font-bold uppercase tracking-wide">
+                      <span class="live-dot w-1.5 h-1.5 rounded-full animate-pulse"></span>
+                      {{ getLiveMinute(selection) || 'Live' }}
                     </span>
                     <span v-else-if="selection.time || selection.date" class="font-semibold text-[#4B5563] truncate">{{ formatUpcomingTime(selection.date, selection.time) }}</span>
                   </div>
@@ -209,7 +209,8 @@
                   <span class="text-xs font-medium text-[#4B5563] truncate">{{ selection.league || '' }}</span>
                   <span
                     v-if="isMatchStarted(selection)"
-                    class="shrink-0 text-xs font-bold text-[#173247] tabular-nums"
+                    class="shrink-0 text-xs font-bold tabular-nums"
+                    :class="isMatchPlaying(selection) ? 'live-highlight' : 'text-[#173247]'"
                   >
                     {{ selection.score ? `${selection.score.home} - ${selection.score.away}` : '0 - 0' }}
                   </span>
@@ -236,7 +237,7 @@
                   </span>
                   <span
                     v-else-if="isMatchPlaying(selection)"
-                    class="shrink-0 text-[11px] font-bold uppercase tracking-wide text-[#DC2626]"
+                    class="shrink-0 text-[11px] font-bold uppercase tracking-wide live-highlight"
                   >
                     Live
                   </span>
@@ -448,13 +449,20 @@ const isMatchHalfTime = (selection) => {
   return liveStatus === 'HT' || status === 'HALF_TIME'
 }
 
+const formatLivePeriod = (minute) => {
+  if (!Number.isFinite(minute)) return ''
+  if (minute >= 90) return "2H | 90+'"
+  const period = minute <= 45 ? '1H' : '2H'
+  return `${period} | ${minute}'`
+}
+
 const getLiveMinute = (selection) => {
   if (!selection) return ''
 
   // 1. Dakika halisi ya provider (live_minute) — hii ndiyo Home/Sport/Live zinatumia
   const providerMinute = parseInt(selection.live_minute ?? '', 10)
   if (!isNaN(providerMinute)) {
-    return providerMinute >= 90 ? "90+'" : `${providerMinute}'`
+    return formatLivePeriod(providerMinute)
   }
 
   // 2. FOOTBALL_API bila dakika: onyesha LIVE tu (kama MatchCard) ili kusiwe na tofauti
@@ -481,14 +489,14 @@ const getLiveMinute = (selection) => {
         } else if (minute > firstHalfEnd) {
           minute = firstHalfEnd
         }
-        return minute >= 90 ? "90+'" : `${minute}'`
+        return formatLivePeriod(minute)
       }
     }
   }
 
   // 4. Fallback
   const em = parseInt(selection.elapsed_minute ?? '', 10)
-  if (!isNaN(em)) return em >= 90 ? "90+'" : `${em}'`
+  if (!isNaN(em)) return formatLivePeriod(em)
   return ''
 }
 
@@ -870,6 +878,14 @@ onUnmounted(() => {
 </script>
 
 <style scoped>
+/* Live time na magoli: rangi ya dhahabu kama MatchCard */
+.live-highlight {
+  color: #f59e0b;
+}
+.live-dot {
+  background-color: #f59e0b;
+}
+
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 4px;

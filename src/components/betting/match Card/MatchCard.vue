@@ -7,7 +7,8 @@
       <div class="flex min-w-0 items-center gap-2">
         <span
           v-if="displayTime"
-          class="truncate text-[11px] font-medium leading-none text-gray-400 sm:text-xs"
+          class="truncate text-[11px] leading-none sm:text-xs"
+          :class="isLive ? 'live-highlight font-bold' : 'font-medium text-gray-400'"
         >
           {{ displayTime }}
         </span>
@@ -53,7 +54,8 @@
         </span>
         <span
           v-if="isLiveOrFinished"
-          class="shrink-0 text-sm font-bold tabular-nums text-[#173247]"
+          class="shrink-0 text-sm font-bold tabular-nums"
+          :class="isLive ? 'live-highlight' : 'text-[#173247]'"
         >
           {{ game.currentScore?.home ?? 0 }}
         </span>
@@ -64,7 +66,8 @@
         </span>
         <span
           v-if="isLiveOrFinished"
-          class="shrink-0 text-sm font-bold tabular-nums text-[#173247]"
+          class="shrink-0 text-sm font-bold tabular-nums"
+          :class="isLive ? 'live-highlight' : 'text-[#173247]'"
         >
           {{ game.currentScore?.away ?? 0 }}
         </span>
@@ -371,6 +374,11 @@ const handleOddsClick = (type) => {
 </script>
 
 <style scoped>
+/* Live time na magoli: rangi ya dhahabu (haigongwi na global amber->blue overrides) */
+.live-highlight {
+  color: #f59e0b;
+}
+
 .odds-btn {
   isolation: isolate;
   transition:
