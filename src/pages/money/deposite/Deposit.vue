@@ -107,8 +107,11 @@
             <button
               id="deposit-submit"
               type="submit"
-              class="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-500 to-amber-400 py-3.5 font-bold text-gray-950 shadow-lg shadow-amber-500/15 transition-all duration-200 hover:-translate-y-0.5 hover:from-amber-400 hover:to-amber-300 hover:shadow-amber-500/25 disabled:translate-y-0 disabled:cursor-not-allowed disabled:from-gray-700 disabled:to-gray-700 disabled:text-gray-400 disabled:shadow-none"
-              :disabled="isProcessing || !depositAmount || depositAmount < MINIMUM_DEPOSIT"
+              class="flex w-full items-center justify-center gap-2 rounded-xl py-3.5 font-bold text-sm transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-70"
+              :class="isDepositValid
+                ? 'bg-[#168FC4] text-white hover:bg-[#0878B5] shadow-lg shadow-[#168FC4]/25 cursor-pointer'
+                : 'bg-[#173247] text-[#8FA3B3] border border-[#284A60] cursor-not-allowed'"
+              :disabled="isProcessing || !isDepositValid"
             >
               <template v-if="!isProcessing">
                 Deposit TSh {{ depositAmount.toLocaleString() || '0' }}
@@ -273,6 +276,12 @@ const formattedBalance = computed(() => {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2 
   }).format(balance.value || 0)
+})
+
+const isDepositValid = computed(() => {
+  const amount = Number(depositAmount.value) || 0
+  const minimum = Number(MINIMUM_DEPOSIT.value) || 0
+  return amount >= minimum
 })
 
 // Methods

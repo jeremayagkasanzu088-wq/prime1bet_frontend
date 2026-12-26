@@ -90,14 +90,14 @@
             :key="p.key"
             @click="switchGateway(p.key)"
             :class="p.key === active
-              ? 'border-amber-500/60 bg-gray-950/30'
-              : 'border-[#2A2A2A] hover:border-amber-500/40 cursor-pointer'"
+              ? 'border-[#168FC4] bg-[#168FC4]/10'
+              : 'border-[#2A2A2A] hover:border-[#168FC4]/60 cursor-pointer'"
             class="relative rounded-2xl border p-5 transition-all duration-200"
           >
             <div class="flex items-center justify-between mb-3">
               <div class="flex items-center gap-3">
                 <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg"
-                     :class="p.key === active ? 'bg-amber-500/20' : 'bg-[#0D0D0D] border border-[#2A2A2A]'">
+                     :class="p.key === active ? 'bg-[#168FC4]/20' : 'bg-[#0D0D0D] border border-[#2A2A2A]'">
                   <span>{{ gatewayMeta(p.key).icon }}</span>
                 </div>
                 <div>
@@ -107,7 +107,7 @@
               </div>
               <span
                 v-if="p.key === active"
-                class="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-400 font-bold"
+                class="text-[10px] px-2 py-0.5 rounded-full bg-[#168FC4]/20 text-[#35B8EA] font-bold"
               >
                 ACTIVE
               </span>
@@ -122,8 +122,8 @@
               :disabled="switching || p.key === active"
               class="mt-4 w-full py-2.5 rounded-lg text-sm font-bold transition-all duration-300 disabled:opacity-40 disabled:cursor-not-allowed"
               :class="p.key === active
-                ? 'bg-amber-600/30 text-amber-300'
-                : 'bg-gradient-to-r from-amber-500 to-amber-600 text-white hover:from-amber-600 hover:to-amber-700'"
+                ? 'bg-[#168FC4]/20 text-[#35B8EA] border border-[#168FC4]/40'
+                : 'bg-[#168FC4] text-white hover:bg-[#0878B5]'"
             >
               {{ p.key === active ? '✓ Active' : (switching ? 'Switching...' : 'Enable ' + p.name) }}
             </button>
