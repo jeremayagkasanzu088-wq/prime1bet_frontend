@@ -12,4 +12,4 @@ The backend listens on port `5001` by default so it can run alongside GallBet on
 
 Set `SUPPORT_EMAIL` in the backend environment and `VITE_SUPPORT_EMAIL` in the frontend environment to the actual Prime1Bet support address before production deployment; `.example` is a placeholder.
 
-Replace `prime1bet.example` in `public/robots.txt`, `public/sitemap.xml`, `public/opensearch.xml`, and the Open Graph image URL in `index.html` with the production domain.
+The production domain is configured as `https://prime1bet.com` in `public/robots.txt`, `public/sitemap.xml`, `public/opensearch.xml`, and `index.html`.

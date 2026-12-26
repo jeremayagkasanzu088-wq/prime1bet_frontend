@@ -3,6 +3,6 @@
   <ShortName>Prime1Bet</ShortName>
   <Description>Search Prime1Bet</Description>
   <InputEncoding>UTF-8</InputEncoding>
-  <Image width="64" height="64" type="image/svg+xml">https://prime1bet.example/prime1bet-mark.svg</Image>
-  <Url type="text/html" template="https://prime1bet.example/?q={searchTerms}" />
+  <Image width="64" height="64" type="image/svg+xml">https://prime1bet.com/prime1bet-mark.svg</Image>
+  <Url type="text/html" template="https://prime1bet.com/?q={searchTerms}" />
 </OpenSearchDescription>

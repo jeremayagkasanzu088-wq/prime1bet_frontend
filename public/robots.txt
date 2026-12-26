@@ -8,4 +8,4 @@ Disallow: /withdraw
 Disallow: /bets
 Disallow: /notifications
 
-Sitemap: https://prime1bet.example/sitemap.xml
+Sitemap: https://prime1bet.com/sitemap.xml

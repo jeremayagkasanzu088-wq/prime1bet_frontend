@@ -1,42 +1,42 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://prime1bet.example/</loc>
+    <loc>https://prime1bet.com/</loc>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://prime1bet.example/sports</loc>
+    <loc>https://prime1bet.com/sports</loc>
     <changefreq>hourly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://prime1bet.example/sports/live</loc>
+    <loc>https://prime1bet.com/sports/live</loc>
     <changefreq>hourly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://prime1bet.example/casino</loc>
+    <loc>https://prime1bet.com/casino</loc>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://prime1bet.example/virtuals</loc>
+    <loc>https://prime1bet.com/virtuals</loc>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://prime1bet.example/jackpot</loc>
+    <loc>https://prime1bet.com/jackpot</loc>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://prime1bet.example/promotions</loc>
+    <loc>https://prime1bet.com/promotions</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://prime1bet.example/leaderboard</loc>
+    <loc>https://prime1bet.com/leaderboard</loc>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>

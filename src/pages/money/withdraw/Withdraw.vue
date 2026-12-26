@@ -272,7 +272,7 @@ const financialStore = useFinancialStore()
 // Change these numbers to update withdrawal limits everywhere
 const MINIMUM_WITHDRAW = 500      // Minimum withdrawal amount
 const MAXIMUM_WITHDRAW = 5000000   // Maximum withdrawal amount (5,000,000 TZS)
-const supportEmail = import.meta.env.VITE_SUPPORT_EMAIL || 'support@prime1bet.example'
+const supportEmail = import.meta.env.VITE_SUPPORT_EMAIL || 'support@prime1bet.com'
 
 // State
 const withdrawAmount = ref(0)
