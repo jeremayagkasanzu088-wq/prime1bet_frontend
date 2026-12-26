@@ -15,20 +15,18 @@
         </div>
 
         <!-- Modal Card -->
-        <div
-          class="relative w-full max-w-sm bg-gradient-to-b from-[#22190a] via-[#1a1408] to-[#0d0b05] border border-amber-500/25 rounded-3xl overflow-hidden shadow-[0_0_80px_rgba(245,158,11,0.25)] text-center celebrate-in"
-        >
+        <div class="win-card relative w-full max-w-sm rounded-3xl overflow-hidden text-center celebrate-in">
           <!-- Top light streak -->
-          <div class="absolute -top-16 left-1/2 -translate-x-1/2 w-72 h-40 bg-amber-400/15 blur-3xl rounded-full"></div>
+          <div class="win-streak absolute -top-16 left-1/2 -translate-x-1/2 w-72 h-40 blur-3xl rounded-full"></div>
 
           <div class="px-6 pt-10 pb-7 relative">
             <!-- Congratulations -->
-            <h2 class="text-xl font-black text-amber-400 tracking-widest uppercase mb-2 font-italic">CONGRATULATIONS</h2>
+            <h2 class="win-title mb-2">CONGRATULATIONS</h2>
 
             <!-- Trophy -->
             <div class="relative w-full trophy-wrap flex items-center justify-center">
               <div class="absolute inset-0 glow-pulse"></div>
-              <span class="text-[160px] leading-none trophy drop-shadow-[0_0_40px_rgba(251,191,36,0.45)]">🏆</span>
+              <span class="win-trophy text-[160px] leading-none trophy">🏆</span>
               <!-- Sparkles -->
               <svg class="absolute -top-2 -right-4 w-8 h-8 sparkle" viewBox="0 0 24 24" fill="#fde68a"><path d="M12 1l2.4 6.6L21 10l-6.6 2.4L12 19l-2.4-6.6L3 10l6.6-2.4L12 1z"/></svg>
               <svg class="absolute top-10 -left-6 w-5 h-5 sparkle" style="animation-delay:.6s" viewBox="0 0 24 24" fill="#fbbf24"><path d="M12 1l2.4 6.6L21 10l-6.6 2.4L12 19l-2.4-6.6L3 10l6.6-2.4L12 1z"/></svg>
@@ -40,24 +38,20 @@
 
             <!-- Amount -->
             <div class="mt-4">
-             <p class="text-xl font-black bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-400 bg-clip-text text-transparent drop-shadow-[0_0_18px_rgba(251,191,36,0.45)] tabular-nums">
-                TZS 
-              </p>
-              <p class="text-2xl font-black bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-400 bg-clip-text text-transparent drop-shadow-[0_0_18px_rgba(251,191,36,0.45)] tabular-nums">
-             {{ displayAmount }}
-              </p>
+              <p class="win-currency">TZS</p>
+              <p class="win-amount">{{ displayAmount }}</p>
             </div>
 
             <!-- Total Odds -->
             <div class="mt-2">
-              <p class="text-sm text-amber-400/80 font-semibold">
+              <p class="win-odds-label text-sm font-semibold">
                 Total Odds: <span class="text-white font-bold">{{ totalOdds }}</span>
               </p>
             </div>
 
             <!-- CTA -->
             <button
-              class="mt-7 w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 text-[#221400] text-sm font-extrabold tracking-wide shadow-[0_6px_24px_rgba(251,191,36,0.35)] hover:brightness-110 active:scale-[0.98] transition-all"
+              class="win-cta mt-7 w-full py-3.5 rounded-2xl text-sm font-extrabold tracking-wide active:scale-[0.98] transition-all"
               @click="dismiss"
             >
               CHEERS!
@@ -190,6 +184,60 @@ const confettiStyle = (c) => ({
 </script>
 
 <style scoped>
+/* Celebration card - explicit gold theme (not affected by global amber->blue overrides) */
+.win-card {
+  background: linear-gradient(to bottom, #22190a, #1a1408 45%, #0d0b05);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  box-shadow: 0 0 80px rgba(245, 158, 11, 0.25);
+}
+.win-streak {
+  background-color: rgba(251, 191, 36, 0.15);
+}
+.win-title {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #fbbf24;
+}
+.win-trophy {
+  filter: drop-shadow(0 0 40px rgba(251, 191, 36, 0.45));
+}
+.win-currency {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  font-weight: 900;
+  color: #fcd34d;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 18px rgba(251, 191, 36, 0.45);
+}
+.win-amount {
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  color: #fbbf24;
+  background-image: linear-gradient(to right, #fcd34d, #fef08a, #fbbf24);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 18px rgba(251, 191, 36, 0.45));
+}
+.win-odds-label {
+  color: rgba(251, 191, 36, 0.85);
+}
+.win-cta {
+  background-image: linear-gradient(to right, #f59e0b, #facc15, #f59e0b);
+  background-color: #f59e0b;
+  color: #221400;
+  box-shadow: 0 6px 24px rgba(251, 191, 36, 0.35);
+}
+.win-cta:hover {
+  filter: brightness(1.1);
+}
+
 /* Entrance */
 .celebrate-in {
   animation: card-in 0.5s cubic-bezier(0.22, 1.61, 0.36, 1) both;
