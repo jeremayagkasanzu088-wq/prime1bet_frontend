@@ -101,59 +101,19 @@
               <td class="px-6 py-4 text-white text-sm">{{ user.totalBets || 0 }}</td>
               <td class="px-6 py-4 text-amber-400 text-sm">TZS {{ formatMoney(user.totalWon || 0) }}</td>
               <td class="px-6 py-4 text-gray-500 text-sm">{{ formatDate(user.createdAt) }}</td>
-              <td class="px-6 py-4">
-                <div class="flex flex-wrap items-center gap-1.5">
-                  <button @click="openAdjustBalanceModal(user)" 
-                          class="p-1.5 text-gray-400 hover:text-amber-400 transition-colors rounded-lg hover:bg-[#2A2A2A]" 
-                          title="Adjust Balance">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
-                    </svg>
-                  </button>
-                  <button @click="viewUserDetails(user)" 
-                          class="p-1.5 text-gray-400 hover:text-amber-400 transition-colors rounded-lg hover:bg-[#2A2A2A]" 
-                          title="View Details">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
-                    </svg>
-                  </button>
-
-                  <span
-                    v-if="user.role === 'SUPER_ADMIN'"
-                    class="px-2 py-1 text-[11px] font-semibold text-purple-300 bg-purple-500/10 border border-purple-400/30 rounded-lg cursor-not-allowed"
-                    title="Super Admin hawezi kuondolewa"
-                  >
-                    🔒 Protected
-                  </span>
-                  <template v-else>
-                    <span v-if="user.id === authStore.userId" class="px-1 text-[11px] text-gray-500 italic">You</span>
-                    <button
-                      v-else
-                      @click="toggleAdminRole(user)"
-                      :disabled="roleUpdateUserId === user.id"
-                      class="px-2 py-1 text-xs text-[#35B8EA] hover:text-white bg-[#168FC4]/10 hover:bg-[#168FC4]/25 border border-[#168FC4]/30 transition-colors rounded-lg disabled:opacity-50 disabled:cursor-not-allowed"
-                    >
-                      {{ roleUpdateUserId === user.id ? 'Saving...' : user.role === 'ADMIN' ? 'Revoke admin' : 'Make admin' }}
-                    </button>
-                    <button
-                      @click="makeSuperAdmin(user)"
-                      :disabled="roleUpdateUserId === user.id"
-                      class="px-2 py-1 text-xs text-purple-300 hover:text-white bg-purple-500/10 hover:bg-purple-500/25 border border-purple-400/30 transition-colors rounded-lg disabled:opacity-50 disabled:cursor-not-allowed"
-                    >
-                      Make super admin
-                    </button>
-                  </template>
-
-                  <button @click="openDeleteModal(user)" 
-                          :disabled="user.role === 'SUPER_ADMIN' || user.id === authStore.userId"
-                          class="p-1.5 text-gray-400 hover:text-red-400 transition-colors rounded-lg hover:bg-[#2A2A2A] disabled:opacity-40 disabled:cursor-not-allowed" 
-                          :title="user.role === 'SUPER_ADMIN' ? 'Super Admin cannot be deleted' : user.id === authStore.userId ? 'You cannot delete your own account' : 'Delete User'">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
-                    </svg>
-                  </button>
-                </div>
+              <td class="px-4 py-4 text-center">
+                <button
+                  @click="openActionsModal(user)"
+                  class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-gray-300 hover:text-white bg-[#1F1F1F] hover:bg-[#2A2A2A] border border-[#2A2A2A] transition-colors"
+                  title="User actions"
+                  aria-label="Open user actions"
+                >
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <circle cx="5" cy="12" r="1.8"/>
+                    <circle cx="12" cy="12" r="1.8"/>
+                    <circle cx="19" cy="12" r="1.8"/>
+                  </svg>
+                </button>
               </td>
             </tr>
           </tbody>
@@ -181,6 +141,110 @@
         >
           Next →
         </button>
+      </div>
+    </div>
+
+    <!-- User Actions Modal (three dots) -->
+    <div
+      v-if="showActionsModal && selectedUser"
+      class="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm p-4"
+      @click.self="closeActionsModal"
+    >
+      <div class="bg-[#1A1A1A] rounded-2xl border border-[#2A2A2A] p-5 sm:p-6 w-full max-w-sm max-h-[90vh] overflow-y-auto shadow-2xl shadow-black/50 animate-fadeIn">
+        <div class="flex items-center justify-between gap-3 mb-4">
+          <h3 class="text-lg font-bold text-white">User Actions</h3>
+          <button @click="closeActionsModal" class="text-gray-500 hover:text-white transition-colors" aria-label="Close actions">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- User summary -->
+        <div class="bg-[#0D0D0D] border border-[#2A2A2A] rounded-xl p-3.5 mb-4">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-white text-sm font-semibold">{{ selectedUser.phone_number }}</p>
+            <span
+              class="px-2.5 py-0.5 rounded-full text-[10px] font-bold border"
+              :class="{
+                'bg-purple-500/15 text-purple-300 border-purple-400/30': selectedUser.role === 'SUPER_ADMIN',
+                'bg-[#168FC4]/15 text-[#35B8EA] border-[#168FC4]/30': selectedUser.role === 'ADMIN',
+                'bg-blue-500/10 text-blue-400 border-blue-500/20': selectedUser.role === 'AGENT',
+                'bg-gray-500/10 text-gray-400 border-gray-300': !selectedUser.role || selectedUser.role === 'USER'
+              }"
+            >
+              {{ selectedUser.role || 'USER' }}
+            </span>
+          </div>
+          <p class="text-xs text-gray-400 mt-1.5">Balance: <span class="text-[#35B8EA] font-semibold">TZS {{ formatMoney(selectedUser.balance) }}</span></p>
+        </div>
+
+        <div class="space-y-2">
+          <button
+            type="button"
+            @click="openDetailsFromActions(selectedUser)"
+            class="w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-[#0D0D0D] border border-[#2A2A2A] text-gray-200 text-sm font-semibold hover:border-[#168FC4] hover:text-white transition-colors"
+          >
+            <svg class="w-5 h-5 shrink-0 text-[#35B8EA]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+            </svg>
+            View Details
+          </button>
+
+          <button
+            type="button"
+            @click="openBalanceFromActions(selectedUser)"
+            class="w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-[#0D0D0D] border border-[#2A2A2A] text-gray-200 text-sm font-semibold hover:border-[#168FC4] hover:text-white transition-colors"
+          >
+            <svg class="w-5 h-5 shrink-0 text-[#35B8EA]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+            </svg>
+            Adjust Balance
+          </button>
+
+          <template v-if="selectedUser.role === 'SUPER_ADMIN'">
+            <div class="w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-purple-500/10 border border-purple-400/30 text-purple-300 text-sm font-semibold cursor-not-allowed">
+              <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <rect x="4" y="11" width="16" height="10" rx="2" stroke-width="2"/>
+                <path stroke-linecap="round" stroke-width="2" d="M8 11V7a4 4 0 018 0v4"/>
+              </svg>
+              Super Admin — Protected
+            </div>
+          </template>
+          <template v-else-if="selectedUser.id === authStore.userId">
+            <div class="w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-[#0D0D0D] border border-[#2A2A2A] text-gray-500 text-sm font-semibold italic cursor-not-allowed">
+              This is your account
+            </div>
+          </template>
+          <button
+            v-else
+            type="button"
+            :disabled="roleUpdateUserId === selectedUser.id"
+            @click="toggleAdminRoleFromActions(selectedUser)"
+            class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            :class="selectedUser.role === 'ADMIN'
+              ? 'bg-amber-500/10 border border-amber-500/30 text-amber-300 hover:bg-amber-500/20 hover:text-white'
+              : 'bg-[#168FC4]/10 border border-[#168FC4]/30 text-[#35B8EA] hover:bg-[#168FC4]/25 hover:text-white'"
+          >
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/>
+            </svg>
+            {{ roleUpdateUserId === selectedUser.id ? 'Saving...' : selectedUser.role === 'ADMIN' ? 'Revoke Admin Role' : 'Make Admin' }}
+          </button>
+
+          <button
+            v-if="selectedUser.role !== 'SUPER_ADMIN' && selectedUser.id !== authStore.userId"
+            type="button"
+            @click="openDeleteFromActions(selectedUser)"
+            class="w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 text-sm font-semibold hover:bg-red-500/20 hover:text-red-300 transition-colors"
+          >
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+            </svg>
+            Delete User
+          </button>
+        </div>
       </div>
     </div>
 
@@ -385,6 +449,7 @@ const totalWithdrawals = ref(0)
 const showBalanceModal = ref(false)
 const showDeleteModal = ref(false)
 const showUserDetailsModal = ref(false)
+const showActionsModal = ref(false)
 const selectedUser = ref(null)
 const balanceAction = ref('add')
 const balanceAmount = ref(0)
@@ -454,6 +519,36 @@ async function exportUsers() {
     console.error('Failed to export users:', error)
     alert('Failed to export users')
   }
+}
+
+// ── User Actions Modal (three dots) ────────────────────────────────────────
+function openActionsModal(user) {
+  selectedUser.value = user
+  showActionsModal.value = true
+}
+
+function closeActionsModal() {
+  showActionsModal.value = false
+}
+
+function openDetailsFromActions(user) {
+  closeActionsModal()
+  viewUserDetails(user)
+}
+
+function openBalanceFromActions(user) {
+  closeActionsModal()
+  openAdjustBalanceModal(user)
+}
+
+function openDeleteFromActions(user) {
+  closeActionsModal()
+  openDeleteModal(user)
+}
+
+async function toggleAdminRoleFromActions(user) {
+  await toggleAdminRole(user)
+  closeActionsModal()
 }
 
 // ── User Details Modal ────────────────────────────────────────────────────
@@ -551,8 +646,8 @@ async function applyUserRole(user, role, actionText) {
     alert('Super Admin cannot be revoked or changed')
     return
   }
-  if (user.id === authStore.userId && role !== 'SUPER_ADMIN') {
-    alert('You cannot remove or change your own admin role')
+  if (user.id === authStore.userId) {
+    alert('You cannot change your own admin role')
     return
   }
   if (!window.confirm(`Are you sure you want to ${actionText} ${user.phone_number}?`)) return
@@ -577,10 +672,6 @@ async function toggleAdminRole(user) {
   const role = user.role === 'ADMIN' ? 'USER' : 'ADMIN'
   const actionText = role === 'ADMIN' ? 'grant admin access to' : 'remove admin access from'
   await applyUserRole(user, role, actionText)
-}
-
-async function makeSuperAdmin(user) {
-  await applyUserRole(user, 'SUPER_ADMIN', 'make SUPER ADMIN')
 }
 
 // ── Lifecycle ──────────────────────────────────────────────────────────────
