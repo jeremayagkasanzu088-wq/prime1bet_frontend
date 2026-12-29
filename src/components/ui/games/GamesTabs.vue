@@ -1,15 +1,15 @@
 <template>
-  <section class="w-full bg-[#1A1A1A]">
+  <section class="w-full bg-white/80">
     <div class="max-w-screen-xl mx-auto relative">
 
       <!-- Section header: title + view all casino -->
       <div class="flex items-center justify-between px-1 pb-2">
         <div class="flex items-center gap-2">
           <span class="w-1.5 h-5 rounded-full bg-amber-600" />
-          <h3 class="text-sm sm:text-base font-black text-white tracking-tight">
+          <h3 class="text-sm sm:text-base font-black text-gray-800 tracking-tight">
             Casino Games
           </h3>
-          <span class="text-[10px] font-bold text-[#35B8EA] bg-[#168FC4]/15 border border-[#168FC4]/30 px-2 py-0.5 rounded-full">
+          <span class="text-[10px] font-bold text-amber-600 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full">
             {{ games.length }} Games
           </span>
         </div>
@@ -30,11 +30,11 @@
         <!-- Left Arrow -->
         <button
           @click="scrollLeft"
-          class="absolute left-2 top-1/2 -translate-y-1/2 z-10 w-8 h-8 sm:w-10 sm:h-10 bg-[#222222] rounded-full shadow-lg border border-[#2A2A2A] hover:bg-[#2A2A2A] hover:border-[#168FC4] transition-all duration-300 flex items-center justify-center"
+          class="absolute left-2 top-1/2 -translate-y-1/2 z-10 w-8 h-8 sm:w-10 sm:h-10 bg-white rounded-full shadow-lg border border-gray-200 hover:bg-gray-50 hover:border-amber-300 transition-all duration-300 flex items-center justify-center"
           :class="{ 'opacity-40 cursor-not-allowed': scrollPosition === 0 }"
           :disabled="scrollPosition === 0"
         >
-          <svg class="w-4 h-4 sm:w-5 sm:h-5 text-gray-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
           </svg>
         </button>
@@ -85,7 +85,7 @@
                   class="absolute inset-0 flex items-center justify-center transition-all duration-200 opacity-0 group-hover:opacity-100 rounded-md"
                   style="background-color: rgba(0, 0, 0, 0.7);"
                 >
-                  <button class="w-full rounded-md bg-[#168FC4] text-white h-6 text-[10px] font-bold hover:brightness-110 transition-all">
+                  <button class="w-full rounded-md bg-white h-6 text-[10px] font-bold hover:brightness-90 transition-all">
                     Play
                   </button>
                 </div>
@@ -98,11 +98,11 @@
         <!-- Right Arrow -->
         <button
           @click="scrollRight"
-          class="absolute right-2 top-1/2 -translate-y-1/2 z-10 w-8 h-8 sm:w-10 sm:h-10 bg-[#222222] rounded-full shadow-lg border border-[#2A2A2A] hover:bg-[#2A2A2A] hover:border-[#168FC4] transition-all duration-300 flex items-center justify-center"
+          class="absolute right-2 top-1/2 -translate-y-1/2 z-10 w-8 h-8 sm:w-10 sm:h-10 bg-white rounded-full shadow-lg border border-gray-200 hover:bg-gray-50 hover:border-amber-300 transition-all duration-300 flex items-center justify-center"
           :class="{ 'opacity-40 cursor-not-allowed': scrollPosition >= maxScroll }"
           :disabled="scrollPosition >= maxScroll"
         >
-          <svg class="w-4 h-4 sm:w-5 sm:h-5 text-gray-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
           </svg>
         </button>

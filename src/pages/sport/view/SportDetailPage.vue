@@ -1,15 +1,15 @@
 <!-- Prime1Bet match detail and markets -->
 <template>
-  <div class="prime-sport-detail min-h-screen bg-[#1A1A1A] pb-16 text-[#F5F5F5]">
+  <div class="prime-sport-detail min-h-screen bg-[#F3F8FB] pb-16 text-[#173247]">
     <!-- Back Button & Header -->
-    <div class="sticky top-0 z-20 border-b border-[#2A2A2A] bg-[#1A1A1A]/95 text-[#F5F5F5] shadow-sm backdrop-blur">
+    <div class="sticky top-0 z-20 border-b border-[#D8EAF2] bg-white/95 text-[#173247] shadow-sm backdrop-blur">
       <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2.5 sm:py-3">
         <div class="flex items-center justify-between relative">
           <!-- Back Button -->
           <button 
             @click="goBack"
             aria-label="Go back"
-            class="rounded-xl border border-[#2A2A2A] bg-[#222222] p-2 text-[#35B8EA] transition-colors duration-200 hover:border-[#168FC4]"
+            class="rounded-xl border border-[#D8EAF2] bg-white p-2 text-[#0878B5] transition-colors duration-200 hover:border-[#168FC4]"
           >
             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
@@ -18,10 +18,10 @@
           
           <!-- Center Content -->
           <div class="text-center flex-1 px-2">
-            <h1 class="text-sm sm:text-base font-semibold text-white truncate" v-if="matchData">
+            <h1 class="text-sm sm:text-base font-semibold text-[#173247] truncate" v-if="matchData">
               Match details
             </h1>
-            <p class="text-xs text-gray-400 font-medium truncate" v-if="matchData">{{ matchData.league }}</p>
+            <p class="text-xs text-[#64748B] font-medium truncate" v-if="matchData">{{ matchData.league }}</p>
           </div>
 
           <div class="w-9"></div>
@@ -582,7 +582,7 @@ const getOddButtonClass = (marketKey, optionKey) => {
   if (isSelected(marketKey, optionKey)) {
     return 'bg-[#F59E0B] text-gray-950 font-black shadow-[0_0_14px_rgba(245,158,11,0.2)]'
   }
-  return 'bg-[#2A2A2A] text-[#F5F5F5] hover:bg-[#333333]'
+  return 'bg-[#F3F4F6] text-[#173247] hover:bg-[#E9F3F8]'
 }
 
 const getLabelClass = (marketKey, optionKey) => {

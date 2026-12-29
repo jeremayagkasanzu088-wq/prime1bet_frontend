@@ -1,6 +1,6 @@
 <!-- BetsPage.vue -->
 <template>
-  <div class="prime-bets-page py-8 bg-[#1A1A1A]">
+  <div class="prime-bets-page py-8 bg-gray-100">
     <div class="max-w-4xl mx-auto px-2">
       
       <!-- Header -->
@@ -31,7 +31,7 @@
       </div>
 
       <!-- Loading -->
-      <div v-if="isLoadingBets" class="bg-[#222222] border border-[#2A2A2A] rounded-xl p-8">
+      <div v-if="isLoadingBets" class="bg-white border border-gray-200 rounded-xl p-8">
         <div class="flex items-center justify-center gap-3">
           <div class="w-5 h-5 border-2 border-amber-500 border-t-transparent rounded-full animate-spin"></div>
           <span class="text-gray-500">Loading bets...</span>
@@ -39,11 +39,11 @@
       </div>
 
       <!-- Content -->
-      <div v-else class="p-1.4">
+      <div v-else class="bg-white  p-1.4">
         <!-- Open Bets -->
         <div v-if="activeTab === 'open'">
           <div v-if="openBets.length === 0" class="text-center py-12">
-            <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-[#2A2A2A] flex items-center justify-center">
+            <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-white flex items-center justify-center">
               <svg class="w-8 h-8 text-[#333]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
                 <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/>
                 <rect x="9" y="3" width="6" height="4" rx="2"/>
@@ -66,7 +66,7 @@
         <!-- Settled Bets -->
         <div v-if="activeTab === 'settled'">
           <div v-if="settledBets.length === 0" class="text-center py-12">
-            <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-[#2A2A2A] flex items-center justify-center">
+            <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-white flex items-center justify-center">
               <svg class="w-8 h-8 text-[#333]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
                 <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
               </svg>
@@ -88,7 +88,7 @@
         <!-- Virtual Bets -->
         <div v-if="activeTab === 'virtual'">
           <div class="text-center py-12">
-            <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-[#2A2A2A] flex items-center justify-center">
+            <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-white flex items-center justify-center">
               <svg class="w-8 h-8 text-[#333]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
                 <rect x="2" y="2" width="20" height="20" rx="2.18"/>
                 <line x1="8" y1="2" x2="8" y2="22"/>
@@ -105,7 +105,7 @@
         <!-- Jackpot Bets -->
         <div v-if="activeTab === 'jackpot'">
           <div class="text-center py-12">
-            <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-[#2A2A2A] flex items-center justify-center">
+            <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-white flex items-center justify-center">
               <svg class="w-8 h-8 text-[#333]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
                 <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
               </svg>
