@@ -28,7 +28,7 @@
 
       <button
         type="button"
-        class="shrink-0 rounded-md p-1 text-gray-500 transition-colors hover:bg-gray-100 hover:text-[#173247]"
+        class="shrink-0 rounded-md p-1 text-gray-400 transition-colors hover:bg-[#2A2A2A] hover:text-white"
         aria-label="View match details"
         @click.stop="$emit('click')"
       >
@@ -42,32 +42,32 @@
 
     <div class="mt-2 flex flex-col items-start gap-0.5">
       <div class="flex w-full min-w-0 items-center justify-between gap-2">
-        <span class="min-w-0 truncate text-sm font-bold leading-tight text-gray-900 sm:text-base">
+        <span class="min-w-0 truncate text-sm font-bold leading-tight text-white sm:text-base">
           {{ game.homeTeam }}
         </span>
         <span
           v-if="isLiveOrFinished"
           class="shrink-0 text-sm font-bold tabular-nums"
-          :class="isLive ? 'live-highlight' : 'text-[#173247]'"
+          :class="isLive ? 'live-highlight' : 'text-white'"
         >
           {{ game.currentScore?.home ?? 0 }}
         </span>
       </div>
       <div class="flex w-full min-w-0 items-center justify-between gap-2">
-        <span class="min-w-0 truncate text-sm font-bold leading-tight text-gray-900 sm:text-base">
+        <span class="min-w-0 truncate text-sm font-bold leading-tight text-white sm:text-base">
           {{ game.awayTeam }}
         </span>
         <span
           v-if="isLiveOrFinished"
           class="shrink-0 text-sm font-bold tabular-nums"
-          :class="isLive ? 'live-highlight' : 'text-[#173247]'"
+          :class="isLive ? 'live-highlight' : 'text-white'"
         >
           {{ game.currentScore?.away ?? 0 }}
         </span>
       </div>
     </div>
 
-    <div class="mt-1 truncate text-[11px] font-medium text-gray-500">
+    <div class="mt-1 truncate text-[11px] font-medium text-gray-400">
       {{ leagueLabel }}
     </div>
 
@@ -110,7 +110,7 @@
         </button>
         <button
           type="button"
-          class="prime-more-markets flex min-h-10 w-8 shrink-0 items-center justify-center rounded-lg border border-gray-200 bg-gray-100 text-gray-700 transition-colors hover:bg-gray-200"
+          class="prime-more-markets flex min-h-10 w-8 shrink-0 items-center justify-center rounded-lg border border-[#2A2A2A] bg-[#2A2A2A] text-gray-200 transition-colors hover:bg-[#333333]"
           aria-label="View more markets"
           @click.stop="$emit('click')"
         >

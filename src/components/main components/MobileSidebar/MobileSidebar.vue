@@ -16,14 +16,15 @@
     >
       <!-- Header -->
       <div class="flex items-center justify-between px-4 h-16 border-b border-[#2A2A2A] flex-shrink-0">
-        <RouterLink to="/" class="flex items-center gap-2" @click="$emit('close')">
-          <div class="w-8 h-8 rounded-[8px] bg-[#F59E0B] flex items-center justify-center">
-            <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
-            </svg>
-          </div>
-          <span class="font-bold text-lg">
-            <span class="text-white">Gall</span><span class="text-[#F59E0B]">Bet</span>
+        <RouterLink to="/" class="flex items-center gap-1 select-none" @click="$emit('close')">
+          <img
+            src="/prime1bet-mark.svg"
+            alt=""
+            aria-hidden="true"
+            class="h-8 w-8 shrink-0 rounded-[8px]"
+          />
+          <span class="font-bold text-lg tracking-tight">
+            <span class="text-white">Prime</span><span class="text-[#35B8EA]">1Bet</span>
           </span>
         </RouterLink>
         <button

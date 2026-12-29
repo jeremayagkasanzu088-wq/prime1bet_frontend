@@ -3,6 +3,22 @@
 html[data-theme="dark"] {
   color-scheme: dark;
 }
+
+/* ============================================================
+   GLOBAL DARK THEME
+   Page base: #1A1A1A | Cards: #222222 | Lines: #2A2A2A
+   ============================================================ */
+html,
+body {
+  background-color: #1A1A1A;
+  color: #F5F5F5;
+}
+
+#app {
+  min-height: 100vh;
+  background-color: #1A1A1A;
+}
+
 /* Add to your global styles */
 .custom-toast {
   background-color: #1E1E1E !important;
@@ -37,13 +53,15 @@ html[data-theme="dark"] {
 }
 
 :root {
-  --prime-ink: #173247;
-  --prime-muted: #647d8e;
+  --prime-ink: #F5F5F5;
+  --prime-muted: #A0A0A0;
   --prime-sky: #168fc4;
-  --prime-sky-dark: #0878b5;
-  --prime-canvas: #eff8fc;
-  --prime-line: #d7e8f0;
+  --prime-sky-dark: #35B8EA;
+  --prime-canvas: #1A1A1A;
+  --prime-line: #2A2A2A;
+  --prime-card: #222222;
 }
+
 :is(
   [class*="text-amber-"],
   [class*="text-[#F59E0B]"],
@@ -89,6 +107,125 @@ html[data-theme="dark"] {
   --tw-shadow-color: rgb(22 143 196 / 0.2) !important;
 }
 
+/* ---------- White / light utility classes -> dark ---------- */
+[class~="bg-white"] {
+  background-color: #222222 !important;
+}
+
+[class~="bg-gray-50"],
+[class~="bg-slate-50"],
+[class~="bg-slate-100"] {
+  background-color: #1f1f1f !important;
+}
+
+[class~="bg-gray-100"] {
+  background-color: #262626 !important;
+}
+
+[class~="bg-gray-200"] {
+  background-color: #333333 !important;
+}
+
+[class~="bg-white/95"],
+[class~="bg-white/90"],
+[class~="bg-white/80"],
+[class~="bg-white/70"],
+[class~="bg-white/60"] {
+  background-color: rgba(26, 26, 26, 0.94) !important;
+}
+
+[class~="hover:bg-white"]:hover {
+  background-color: #2A2A2A !important;
+}
+
+[class~="bg-[#f8fafc]"],
+[class~="bg-[#F3F8FB]"],
+[class~="bg-[#F3F4F6]"],
+[class~="bg-[#F7FBFD]"],
+[class~="bg-[#EAF6FB]"],
+[class~="bg-[#E8F6FC]"],
+[class~="bg-[#ECFDF5]"] {
+  background-color: #222222 !important;
+}
+
+[class~="bg-[#FEF2F2]"] {
+  background-color: rgba(239, 68, 68, 0.12) !important;
+}
+
+/* ---------- Dark text on pages -> light text ---------- */
+[class~="text-gray-950"],
+[class~="text-gray-900"],
+[class~="text-gray-800"],
+[class~="text-gray-700"],
+[class~="text-black"] {
+  color: #F5F5F5 !important;
+}
+
+[class~="text-gray-600"] {
+  color: #D4D4D4 !important;
+}
+
+[class~="text-gray-500"] {
+  color: #A0A0A0 !important;
+}
+
+[class~="text-gray-400"] {
+  color: #8E8E8E !important;
+}
+
+[class*="text-[#173247]"],
+[class*="text-[#4B5563]"],
+[class*="text-[#333]"],
+[class*="text-[#555]"],
+[class*="text-[#0D0D0D]"] {
+  color: #F5F5F5 !important;
+}
+
+[class*="text-[#0878B5]"],
+[class*="text-[#065F90]"] {
+  color: #35B8EA !important;
+}
+
+[class*="text-[#64748B]"],
+[class*="text-[#606060]"],
+[class*="text-[#6b6b6b]"] {
+  color: #A0A0A0 !important;
+}
+
+[class*="text-[#047857]"],
+[class*="text-[#065F46]"] {
+  color: #34D399 !important;
+}
+
+[class*="text-[#991B1B]"],
+[class*="text-[#B91C1C]"] {
+  color: #F87171 !important;
+}
+
+/* ---------- Light borders -> dark ---------- */
+[class~="border-gray-200"],
+[class~="border-gray-300"],
+[class~="border-gray-100"] {
+  border-color: #2A2A2A !important;
+}
+
+[class~="border-[#D8EAF2]"],
+[class~="border-[#E5EEF3]"],
+[class~="border-[#B8E3F3]"],
+[class~="border-[#B9E0F2]"] {
+  border-color: #2A2A2A !important;
+}
+
+/* ---------- Inputs ---------- */
+input,
+select,
+textarea {
+  color-scheme: dark;
+}
+
+/* ============================================================
+   PRIME COMPONENTS
+   ============================================================ */
 .prime-header,
 .prime-header > div {
   background-color: #173247 !important;
@@ -109,26 +246,27 @@ html[data-theme="dark"] {
   margin: 0.25rem !important;
   border: 1px solid var(--prime-line) !important;
   border-radius: 0.65rem !important;
-  background-color: #fff !important;
+  background-color: var(--prime-card) !important;
   border-color: var(--prime-line) !important;
+  color: #F5F5F5 !important;
   padding: 0.65rem !important;
   box-shadow: none;
 }
 
 .prime-league-group {
   border-color: var(--prime-line) !important;
-  background-color: #fff !important;
-  box-shadow: 0 12px 30px -26px rgb(8 76 111 / 0.6) !important;
+  background-color: var(--prime-card) !important;
+  box-shadow: 0 12px 30px -26px rgb(0 0 0 / 0.9) !important;
 }
 
 .prime-league-header {
   border-left-color: var(--prime-sky) !important;
-  background: linear-gradient(90deg, #e8f6fc 0%, #fff 100%) !important;
+  background: linear-gradient(90deg, #242424 0%, #1f1f1f 100%) !important;
   color: var(--prime-ink) !important;
 }
 
 .prime-league-header button:hover {
-  background-color: #dceff7 !important;
+  background-color: #2A2A2A !important;
 }
 
 .prime-odds-grid {
@@ -141,26 +279,26 @@ html[data-theme="dark"] {
 
 .prime-odds-button {
   min-height: 2.4rem;
-  border: 1px solid #e1e3e6 !important;
+  border: 1px solid #333333 !important;
   border-radius: 0.55rem !important;
-  background: #f3f4f6 !important;
+  background: #2A2A2A !important;
   box-shadow: none !important;
-  color: #111827 !important;
+  color: #F5F5F5 !important;
   flex-direction: row !important;
   justify-content: space-between !important;
 }
 
 .prime-odds-button:not(:disabled):hover {
-  border-color: #cbd5e1 !important;
-  background: #e9ebee !important;
+  border-color: #444444 !important;
+  background: #333333 !important;
 }
 
 .prime-odds-button > span:first-child {
-  color: #64748b !important;
+  color: #A0A0A0 !important;
 }
 
 .prime-odds-button > span:last-of-type {
-  color: #111827 !important;
+  color: #F5F5F5 !important;
 }
 
 .prime-odds-button.selected,
@@ -175,9 +313,9 @@ html[data-theme="dark"] {
 }
 
 .prime-odds-button:disabled {
-  border-color: #e2ebf0 !important;
-  background: #f4f7f9 !important;
-  color: #9aabb5 !important;
+  border-color: #2A2A2A !important;
+  background: #202020 !important;
+  color: #666666 !important;
 }
 
 .prime-sport-detail,
@@ -187,14 +325,14 @@ html[data-theme="dark"] {
 }
 
 .prime-bet-detail {
-  background-color: #ffffff !important;
+  background-color: var(--prime-canvas) !important;
   color: var(--prime-ink);
 }
 
 .prime-match-banner {
   border-color: var(--prime-line) !important;
-  background: linear-gradient(135deg, #fff 0%, #e8f6fc 100%) !important;
-  box-shadow: 0 16px 40px -30px rgb(8 120 181 / 0.35) !important;
+  background: linear-gradient(135deg, #242424 0%, #1b1b1b 100%) !important;
+  box-shadow: 0 16px 40px -30px rgb(0 0 0 / 0.9) !important;
 }
 
 :is([class*="bg-amber-"], [class*="bg-[#F59E0B]"])[class*="text-white"] {
@@ -203,20 +341,22 @@ html[data-theme="dark"] {
 
 .prime-bet-card {
   border-color: var(--prime-line) !important;
-  box-shadow: 0 5px 18px -16px rgb(8 76 111 / 0.5);
+  background-color: var(--prime-card) !important;
+  box-shadow: 0 5px 18px -16px rgb(0 0 0 / 0.9);
 }
 
 .prime-bet-card:hover {
-  border-color: #9bd6eb !important;
-  background-color: #f7fcfe !important;
+  border-color: #168fc4 !important;
+  background-color: #2A2A2A !important;
 }
 
 .prime-auth-layout {
   color: var(--prime-ink);
+  background-color: var(--prime-canvas) !important;
 }
 
 .prime-auth-layout > div:last-child {
-  background: linear-gradient(145deg, #f8fcfe, #eaf6fb);
+  background: linear-gradient(145deg, #1f1f1f, #171717) !important;
 }
 
 .prime-header a,

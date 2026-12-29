@@ -5,19 +5,19 @@
     
     <!-- Actual Content -->
     <template v-else>
-      <div class="bg-gray-100">
+      <div class="bg-[#1A1A1A]">
         <HeroSection />
         <GamesTabs :games="displayGames" />
 
         <!-- No Matches Found -->
-        <div v-if="upcomingLoaded && displayGames.length === 0" class="py-12 text-center bg-white">
+        <div v-if="upcomingLoaded && displayGames.length === 0" class="py-12 text-center bg-[#1A1A1A]">
           <div class="flex flex-col items-center justify-center gap-4">
             <svg class="w-20 h-20 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
             </svg>
 
-            <h3 class="text-xl font-bold text-gray-600">No Matches Found</h3>
-            <p class="text-sm text-gray-500 max-w-sm">
+            <h3 class="text-xl font-bold text-gray-200">No Matches Found</h3>
+            <p class="text-sm text-gray-400 max-w-sm">
               There are currently no upcoming matches available. Please check back later.
             </p>
             <button 
@@ -39,10 +39,10 @@
             @click="navigateToMatch(game.id)"
           />
 
-          <div v-if="showViewAllLive" class="text-center  backdrop-blur-sm">
+          <div v-if="showViewAllLive" class="text-center bg-[#222222] border-y border-[#2A2A2A]">
             <button 
               @click="navigateToLive" 
-              class="text-gray-600 py-1.5 cursor-pointer  w-full font-semibold text-sm transition-colors"
+              class="text-gray-200 hover:text-white py-2 cursor-pointer w-full font-semibold text-sm transition-colors"
             >
               View All Live ({{ liveDisplayGames.length }})
             </button>
@@ -63,7 +63,7 @@
         <div v-if="displayGames.length > 0" class="text-center py-1.5 bg-gradient-to-b from-amber-600 via-amber-400 to-amber-600 backdrop-blur-sm">
           <button 
             @click="navigateToSports" 
-            class="text-gray-600 hover:text-amber-600 font-semibold text-sm transition-colors"
+            class="text-white hover:text-white/80 font-semibold text-sm transition-colors"
           >
             View All Football ({{ totalFootballGamesCount }})
           </button>

@@ -1,11 +1,11 @@
 <template>
-    <div class="prime-auth-layout min-h-screen bg-white flex">
+    <div class="prime-auth-layout min-h-screen bg-[#1A1A1A] flex">
   
       <!-- Left: Branding panel (desktop only) -->
       <div class="hidden lg:flex lg:w-1/2 xl:w-[55%] relative overflow-hidden flex-col">
   
         <!-- Background gradient + pattern -->
-        <div class="absolute inset-0 bg-gradient-to-br from-[#E8F7FD] via-white to-[#F2FAFD]" />
+        <div class="absolute inset-0 bg-gradient-to-br from-[#1F2A33] via-[#1A1A1A] to-[#16222B]" />
         <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width=%2260%22 height=%2260%22 viewBox=%220 0 60 60%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cg fill=%22none%22 fill-rule=%22evenodd%22%3E%3Cg fill=%22%23168FC4%22 fill-opacity=%220.05%22%3E%3Cpath d=%22M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')]" />
   
         <!-- Red glow -->
@@ -85,7 +85,7 @@
       </div>
   
       <!-- Right: Auth form -->
-      <div class="flex-1 flex flex-col items-center justify-center px-5 py-10 relative bg-gradient-to-br from-white via-[#F8FCFE] to-[#EAF7FC]">
+      <div class="flex-1 flex flex-col items-center justify-center px-5 py-10 relative bg-gradient-to-br from-[#1A1A1A] via-[#1C1C1C] to-[#141414]">
   
         <!-- Mobile logo -->
         <RouterLink to="/" class="flex items-center gap-2.5 mb-8 lg:hidden select-none">

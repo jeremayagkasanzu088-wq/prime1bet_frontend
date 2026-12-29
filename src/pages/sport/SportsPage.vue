@@ -1,13 +1,13 @@
 <!-- SportsPage.vue -->
 <template>
-  <div class="mx-auto bg-[#f8fafc] pb-10">
+  <div class="mx-auto bg-[#1A1A1A] pb-10">
     <!-- Loading State -->
     <SportsPageSkeleton v-if="isLoading" />
     
     <!-- Actual Content -->
     <template v-else>
       <!-- ══ SPORTS FILTER TABS ══ -->
-      <div class="sticky top-0 z-20 bg-white border-b border-gray-200 shadow-sm">
+      <div class="sticky top-0 z-20 bg-[#1A1A1A] border-b border-[#2A2A2A] shadow-sm">
         <div class="max-w-7xl mx-auto px-2">
           <div class="flex overflow-x-auto gap-1 py-2 scrollbar-hide">
             <button
@@ -17,7 +17,7 @@
               class="flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all duration-200 flex-shrink-0"
               :class="selectedSport === sport.id
                 ? 'bg-amber-600 text-white shadow-md shadow-amber-500/30'
-                : 'text-gray-500 hover:bg-gray-100 hover:text-gray-900'"
+                : 'text-gray-400 hover:bg-[#2A2A2A] hover:text-white'"
             >
               <span>{{ sport.icon }}</span>
               {{ sport.name }}
@@ -40,7 +40,7 @@
         <!-- No Upcoming Matches -->
         <div v-if="filteredGames.length === 0" class="text-center py-12">
       
-          <p class="text-gray-500 text-sm">No upcoming matches available for this sport</p>
+          <p class="text-gray-400 text-sm">No upcoming matches available for this sport</p>
           <p class="text-gray-500 text-xs mt-1">Check back later for updates</p>
         </div>
 
@@ -194,14 +194,14 @@ onUnmounted(() => {
   width: 4px;
 }
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: #1A1A1A;
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #2A2A2A;
   border-radius: 10px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #3A3A3A;
 }
 
 /* Animations */

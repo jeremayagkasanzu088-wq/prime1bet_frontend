@@ -1,5 +1,5 @@
 <template>
-  <div class="bg-white min-h-full">
+  <div class="bg-[#1A1A1A] min-h-full">
     <!-- Header banner -->
     <div class="relative overflow-hidden bg-gradient-to-r from-amber-700 via-amber-800 to-amber-950">
       <div class="absolute -top-10 -right-10 w-64 h-64 rounded-full bg-white/10 blur-3xl" />
@@ -29,7 +29,7 @@
             v-model="searchQuery"
             type="text"
             placeholder="Search games, providers..."
-            class="w-full pl-9 pr-4 py-2.5 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500 transition-all"
+            class="w-full pl-9 pr-4 py-2.5 text-sm bg-[#222222] text-white placeholder-gray-500 border border-[#2A2A2A] rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500 transition-all"
           />
           <button
             v-if="searchQuery"
@@ -45,7 +45,7 @@
         <!-- Provider filter -->
         <select
           v-model="selectedProvider"
-          class="px-3 py-2.5 text-sm border border-gray-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500 transition-all"
+          class="px-3 py-2.5 text-sm border border-[#2A2A2A] rounded-lg bg-[#222222] text-white focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500 transition-all"
         >
           <option v-for="p in providers" :key="p" :value="p">{{ p }}</option>
         </select>
@@ -67,7 +67,7 @@
           class="px-4 py-2 text-sm font-bold rounded-full border transition-all"
           :class="selectedCategory === cat.id
             ? 'bg-amber-600 text-white border-amber-600 shadow'
-            : 'bg-white text-gray-600 border-gray-300 hover:border-amber-400 hover:text-amber-600'"
+            : 'bg-[#222222] text-gray-300 border-[#2A2A2A] hover:border-[#168FC4] hover:text-white'"
         >
           {{ cat.label }}
         </button>
@@ -85,7 +85,7 @@
         <div
           v-for="game in filteredGames"
           :key="game.id"
-          class="group bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-xl hover:border-amber-300 hover:-translate-y-1 transition-all duration-200 cursor-pointer flex flex-col"
+          class="group bg-[#222222] rounded-xl border border-[#2A2A2A] overflow-hidden hover:shadow-xl hover:border-[#168FC4] hover:-translate-y-1 transition-all duration-200 cursor-pointer flex flex-col"
           @click="playGame(game)"
         >
           <!-- Thumbnail -->
@@ -106,13 +106,13 @@
 
             <!-- hover overlay -->
             <div class="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-              <span class="px-4 py-1.5 rounded-full bg-white text-amber-700 text-sm font-black">Play Now</span>
+              <span class="px-4 py-1.5 rounded-full bg-[#168FC4] text-white text-sm font-black">Play Now</span>
             </div>
           </div>
 
           <!-- Game name / provider -->
           <div class="p-2.5 flex-1">
-            <p class="text-sm font-bold text-gray-800 leading-tight truncate">{{ game.name }}</p>
+            <p class="text-sm font-bold text-white leading-tight truncate">{{ game.name }}</p>
             <p class="text-[11px] text-gray-400 mt-0.5 truncate">{{ game.provider }}</p>
           </div>
         </div>

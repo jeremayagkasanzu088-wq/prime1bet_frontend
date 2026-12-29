@@ -1,5 +1,5 @@
 <template>
-  <section class="w-full overflow-hidden border-y border-[#D8EAF2] bg-gradient-to-r from-[#E8F6FC] via-white to-[#E8F6FC] py-3">
+  <section class="w-full overflow-hidden border-y border-[#2A2A2A] bg-[#1A1A1A] py-3">
     <div class="mx-auto max-w-screen-xl">
       <div class="mb-2 flex items-center justify-between px-3 sm:px-4">
         <div class="flex min-w-0 items-center gap-2.5">
@@ -7,11 +7,11 @@
             <TrophyIcon class="h-4 w-4" />
           </span>
           <div class="min-w-0">
-            <h2 class="truncate text-sm font-bold text-[#173247]">Recent Winners</h2>
-            <p class="text-[10px] font-medium text-[#64748B]">Celebrating winning moments</p>
+            <h2 class="truncate text-sm font-bold text-white">Recent Winners</h2>
+            <p class="text-[10px] font-medium text-gray-400">Celebrating winning moments</p>
           </div>
         </div>
-        <span class="ml-2 inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#B8E3F3] bg-white/80 px-2.5 py-1 text-[9px] font-bold uppercase tracking-wide text-[#0878B5]">
+        <span class="ml-2 inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#2A2A2A] bg-[#222222] px-2.5 py-1 text-[9px] font-bold uppercase tracking-wide text-[#35B8EA]">
           <span class="h-1.5 w-1.5 rounded-full bg-[#168FC4]" />
           Winners
         </span>
@@ -28,22 +28,22 @@
         <div
           v-for="(winner, i) in duplicatedWinners"
           :key="i"
-          class="flex min-h-[72px] w-[270px] shrink-0 items-center gap-3 overflow-hidden rounded-2xl border border-[#D8EAF2] bg-white px-3 py-2.5 shadow-[0_8px_24px_-20px_rgba(8,76,111,0.5)] transition-colors duration-200 hover:border-[#9BD6EB] sm:w-[290px]"
+          class="flex min-h-[72px] w-[270px] shrink-0 items-center gap-3 overflow-hidden rounded-2xl border border-[#2A2A2A] bg-[#222222] px-3 py-2.5 shadow-[0_8px_24px_-20px_rgba(0,0,0,0.9)] transition-colors duration-200 hover:border-[#168FC4] sm:w-[290px]"
         >
-          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#B8E3F3] bg-[#E8F6FC] text-xs font-bold text-[#0878B5]">
+          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#2A4A5E] bg-[#173247] text-xs font-bold text-[#35B8EA]">
             {{ getWinnerInitials(i) }}
           </span>
           <div class="min-w-0 flex-1">
-            <p class="truncate text-xs font-bold text-[#173247]">{{ getMaskedPhone(i) }}</p>
-            <p class="mt-1 truncate text-[10px] font-medium text-[#64748B]">
+            <p class="truncate text-xs font-bold text-white">{{ getMaskedPhone(i) }}</p>
+            <p class="mt-1 truncate text-[10px] font-medium text-gray-400">
               {{ getWinnerBet(i) }} <span aria-hidden="true">·</span> {{ getWinnerTime(i) }}
             </p>
           </div>
           <div class="flex shrink-0 flex-col items-end gap-1">
-            <span class="flex h-7 w-7 items-center justify-center rounded-full bg-[#E8F6FC] text-[#168FC4]">
+            <span class="flex h-7 w-7 items-center justify-center rounded-full bg-[#173247] text-[#168FC4]">
               <TrophyIcon class="h-3.5 w-3.5" />
             </span>
-            <p class="whitespace-nowrap text-[11px] font-extrabold tabular-nums text-[#0878B5]">+{{ getWinnerAmount(i) }}</p>
+            <p class="whitespace-nowrap text-[11px] font-extrabold tabular-nums text-[#35B8EA]">+{{ getWinnerAmount(i) }}</p>
           </div>
         </div>
       </div>
