@@ -148,15 +148,6 @@ const VipIcon = {
   ])
 }
 
-const DashboardIcon = {
-  render: () => h('svg', { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': '2' }, [
-    h('rect', { x: '3', y: '3', width: '7', height: '7' }),
-    h('rect', { x: '14', y: '3', width: '7', height: '7' }),
-    h('rect', { x: '14', y: '14', width: '7', height: '7' }),
-    h('rect', { x: '3', y: '14', width: '7', height: '7' })
-  ])
-}
-
 const BetsIcon = {
   render: () => h('svg', { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': '2' }, [
     h('path', { d: 'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2' }),
@@ -178,7 +169,6 @@ const menuLinks = [
   { to: '/sports/live', name: 'live', label: 'Live', icon: LiveIcon, badge: 'LIVE' },
   { to: '/promotions', name: 'promotions', label: 'Promos', icon: PromoIcon },
   { to: '/leaderboard', name: 'leaderboard', label: 'VIP', icon: VipIcon },
-  { to: '/dashboard', name: 'dashboard', label: 'Dashboard', icon: DashboardIcon },
   { to: '/bets', name: 'bets', label: 'My Bets', icon: BetsIcon },
   { to: '/profile', name: 'profile', label: 'Profile', icon: ProfileIcon },
 ]
